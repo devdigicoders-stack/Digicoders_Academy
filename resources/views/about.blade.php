@@ -14,7 +14,7 @@
     <title>About Us | DigiCoders Academy - Empowering Skills That Build Careers</title>
     <meta name="title" content="About DigiCoders Academy | Premier Computer Education & Job Training">
     <meta name="description"
-        content="Learn about DigiCoders Academy, our mission, vision, expert trainers, infrastructure, and 100% placement support in Lucknow. Build real software careers with us.">
+        content="Learn about DigiCoders Academy, our mission, vision, expert trainers, infrastructure, and practical computer &amp; IT diploma courses in Lucknow.">
     <meta name="keywords"
         content="About DigiCoders Academy, Best Computer Institute Lucknow, IT Training Lucknow, Job Oriented Diploma Courses">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:title" content="About Us | DigiCoders Academy Lucknow">
     <meta property="og:description"
-        content="Learn about DigiCoders Academy, our mission, vision, expert trainers, infrastructure, and 100% placement support in Lucknow. Build real software careers with us.">
+        content="Learn about DigiCoders Academy, our mission, vision, expert trainers, infrastructure, and practical computer &amp; IT diploma courses in Lucknow.">
     <meta property="og:image" content="{{ asset('images/logo.png') }}">
     <meta property="og:image:secure_url" content="{{ asset('images/logo.png') }}">
     <meta property="og:image:type" content="image/png">
@@ -428,8 +428,8 @@
                                 class="w-12 h-12 rounded-full bg-[#EAF7EE] text-[#00A651] flex items-center justify-center mb-4 shrink-0 border border-emerald-100">
                                 <i data-lucide="graduation-cap" class="w-6 h-6 stroke-[2]"></i>
                             </div>
-                            <h3 class="text-base font-bold text-[#111111] mb-1.5 font-heading">Placement Support</h3>
-                            <p class="text-xs text-[#666666] leading-relaxed">95% placement assistance for eligible
+                            <h3 class="text-base font-bold text-[#111111] mb-1.5 font-heading">Career Guidance</h3>
+                            <p class="text-xs text-[#666666] leading-relaxed">Resume, interview &amp; skill mentoring for
                                 students</p>
                         </div>
 
@@ -673,55 +673,55 @@
                         <!-- 5 Columns Grid -->
                         <div class="grid grid-cols-5 gap-2 sm:gap-4 lg:gap-6 text-center relative z-10">
 
-                            <!-- Step 1: 2014 Founded -->
+                            <!-- Step 1: 2019 Founded -->
                             <div class="flex flex-col items-center group">
                                 <div
                                     class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white border border-slate-100 shadow-[0_8px_25px_rgba(0,0,0,0.08)] flex items-center justify-center mb-3 sm:mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-lg">
                                     <i data-lucide="building-2" class="w-6 h-6 sm:w-8 sm:h-8 text-[#00A651]"></i>
                                 </div>
-                                <p class="text-xs sm:text-base font-extrabold text-[#111111] font-heading">2014</p>
+                                <p class="text-xs sm:text-base font-extrabold text-[#111111] font-heading">2019</p>
                                 <p class="text-xs sm:text-sm font-bold text-[#00A651] mt-0.5">Founded</p>
                                 <p class="text-[10px] sm:text-xs text-[#666666] mt-1 leading-snug max-w-[150px] mx-auto">
                                     DigiCoders Academy was established
                                 </p>
                             </div>
 
-                            <!-- Step 2: 2016 Growth -->
+                            <!-- Step 2: 2021 Growth -->
                             <div class="flex flex-col items-center group">
                                 <div
                                     class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white border border-slate-100 shadow-[0_8px_25px_rgba(0,0,0,0.08)] flex items-center justify-center mb-3 sm:mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-lg">
                                     <i data-lucide="trending-up" class="w-6 h-6 sm:w-8 sm:h-8 text-[#F58220]"></i>
                                 </div>
-                                <p class="text-xs sm:text-base font-extrabold text-[#111111] font-heading">2016</p>
+                                <p class="text-xs sm:text-base font-extrabold text-[#111111] font-heading">2021</p>
                                 <p class="text-xs sm:text-sm font-bold text-[#F58220] mt-0.5">Growth</p>
                                 <p class="text-[10px] sm:text-xs text-[#666666] mt-1 leading-snug max-w-[150px] mx-auto">
                                     Expanded courses and infrastructure
                                 </p>
                             </div>
 
-                            <!-- Step 3: 2020 5000+ Students -->
+                            <!-- Step 3: 2023 5000+ Students -->
                             <div class="flex flex-col items-center group">
                                 <div
                                     class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white border border-slate-100 shadow-[0_8px_25px_rgba(0,0,0,0.08)] flex items-center justify-center mb-3 sm:mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-lg">
                                     <i data-lucide="users" class="w-6 h-6 sm:w-8 sm:h-8 text-[#00A651]"></i>
                                 </div>
-                                <p class="text-xs sm:text-base font-extrabold text-[#111111] font-heading">2020</p>
+                                <p class="text-xs sm:text-base font-extrabold text-[#111111] font-heading">2023</p>
                                 <p class="text-xs sm:text-sm font-bold text-[#00A651] mt-0.5">5000+ Students</p>
                                 <p class="text-[10px] sm:text-xs text-[#666666] mt-1 leading-snug max-w-[150px] mx-auto">
                                     Achieved milestone of 5000+ trained students
                                 </p>
                             </div>
 
-                            <!-- Step 4: 2023 Placements -->
+                            <!-- Step 4: 2025 Placements -->
                             <div class="flex flex-col items-center group">
                                 <div
                                     class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white border border-slate-100 shadow-[0_8px_25px_rgba(0,0,0,0.08)] flex items-center justify-center mb-3 sm:mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:shadow-lg">
                                     <i data-lucide="briefcase" class="w-6 h-6 sm:w-8 sm:h-8 text-[#F58220]"></i>
                                 </div>
-                                <p class="text-xs sm:text-base font-extrabold text-[#111111] font-heading">2023</p>
-                                <p class="text-xs sm:text-sm font-bold text-[#F58220] mt-0.5">Placements</p>
+                                <p class="text-xs sm:text-base font-extrabold text-[#111111] font-heading">2025</p>
+                                <p class="text-xs sm:text-sm font-bold text-[#F58220] mt-0.5">Career Growth</p>
                                 <p class="text-[10px] sm:text-xs text-[#666666] mt-1 leading-snug max-w-[150px] mx-auto">
-                                    95% placement assistance for our students
+                                    Skill-based training &amp; career guidance for students
                                 </p>
                             </div>
 
@@ -782,8 +782,8 @@
                             <i data-lucide="line-chart" class="w-6 h-6"></i>
                         </div>
                         <div>
-                            <p class="text-2xl sm:text-3xl font-bold font-heading text-[#111111]">95%</p>
-                            <p class="text-xs font-medium text-[#666666]">Placement Assistance</p>
+                            <p class="text-2xl sm:text-3xl font-bold font-heading text-[#111111]">100%</p>
+                            <p class="text-xs font-medium text-[#666666]">Practical Training</p>
                         </div>
                     </div>
 
@@ -833,11 +833,11 @@
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
 
-                        <button onclick="openModal('brochureModal')"
+                        <a href="{{ route('contact') }}"
                             class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-7 py-3 rounded-[6px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-2">
-                            <span>Download Brochure</span>
-                            <i data-lucide="download" class="w-4 h-4 text-[#00A651]"></i>
-                        </button>
+                            <i data-lucide="headset" class="w-4 h-4 text-[#00A651]"></i>
+                            <span>Talk to Expert</span>
+                        </a>
                     </div>
 
                 </div>

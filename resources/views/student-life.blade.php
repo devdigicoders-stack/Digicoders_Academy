@@ -292,8 +292,8 @@
                         </div>
 
                         <div class="p-5 rounded-[6px] bg-white border border-slate-200/70 space-y-2">
-                            <p class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-blue-600 font-heading">95%</p>
-                            <p class="text-xs sm:text-sm font-extrabold text-[#111111]">Placement Support</p>
+                            <p class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-blue-600 font-heading">100%</p>
+                            <p class="text-xs sm:text-sm font-extrabold text-[#111111]">Practical Learning</p>
                         </div>
 
                         <div class="p-5 rounded-[6px] bg-white border border-slate-200/70 space-y-2">

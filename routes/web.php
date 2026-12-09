@@ -158,7 +158,7 @@ Route::get('/sitemap.xml', function () {
     $addUrl('/sitemap', '0.5', 'monthly');
 
     // 2. Static Course Routes
-    $staticCourses = ['dca', 'adca', 'web-designing', 'advanced-excel-mis', 'excel-mis', 'adwd', 'addm'];
+    $staticCourses = ['ccc', 'dca', 'adca', 'web-designing', 'advanced-excel-mis', 'excel-mis', 'adwd', 'addm'];
     foreach ($staticCourses as $cSlug) {
         $addUrl('/courses/'.$cSlug, '0.8', 'weekly');
     }
@@ -371,7 +371,14 @@ Route::get('/courses', function () {
     return view('courses.index', compact('settings', 'faqs'));
 })->name('courses.index');
 
-// 3. 6 Month Diploma Courses
+// 3. Certificate & 6 Month Diploma Courses
+Route::get('/courses/ccc', function () {
+    $settings = Setting::pluck('value', 'key')->toArray();
+    $faqs = Faq::where('status', true)->whereIn('page_slug', ['courses', 'all'])->orderBy('sort_order', 'asc')->get();
+
+    return view('courses.ccc', compact('settings', 'faqs'));
+})->name('courses.ccc');
+
 Route::get('/courses/dca', function () {
     $settings = Setting::pluck('value', 'key')->toArray();
     $faqs = Faq::where('status', true)->whereIn('page_slug', ['courses', 'all'])->orderBy('sort_order', 'asc')->get();

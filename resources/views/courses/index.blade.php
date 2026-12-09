@@ -75,7 +75,7 @@
                     <!-- Left Content -->
                     <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
                         <span class="inline-block px-3 py-1 rounded-full bg-orange-50 text-[#F58220] text-xs font-extrabold uppercase tracking-wider border border-orange-200/60">
-                            OUR DIPLOMA PROGRAMS 2026
+                            OUR DIPLOMA PROGRAMS 2027
                         </span>
                         
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-[#111111] tracking-tight leading-[1.15]">
@@ -133,12 +133,27 @@
                 
                 <div class="flex items-center justify-between mb-8 pb-3 border-b border-slate-200">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#F58220]">6 MONTH DIPLOMAS</span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-[#F58220]">3 MONTH &amp; 6 MONTH DIPLOMAS</span>
                         <h2 class="text-2xl sm:text-3xl font-bold font-heading text-[#111111] mt-0.5">Short-Term Career Programs</h2>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- CCC Card -->
+                    <div class="p-6 rounded-[6px] bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <span class="px-2.5 py-1 rounded-[4px] bg-orange-50 text-[#F58220] text-[10px] font-bold uppercase tracking-wider">3 Months</span>
+                            <h3 class="text-xl font-bold text-[#111111]">CCC</h3>
+                            <p class="text-xs text-[#666666] font-medium">Course on Computer Concepts</p>
+                            <p class="text-xs text-[#555555] leading-relaxed">Computer Fundamentals, LibreOffice Writer/Calc/Impress, Internet, e-Governance &amp; Digital Banking.</p>
+                        </div>
+                        <a href="{{ route('courses.ccc') }}"
+                            class="w-full bg-[#F58220] hover:bg-[#e07316] text-white py-2.5 rounded-[6px] text-xs font-bold text-center transition-all flex items-center justify-center gap-2">
+                            <span>Explore CCC Course</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
                     
                     <!-- DCA Card -->
                     <div class="p-6 rounded-[6px] bg-white border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">

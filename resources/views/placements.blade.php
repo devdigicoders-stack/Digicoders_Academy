@@ -10,7 +10,7 @@
     <meta name="google-site-verification" content="VJgFd1sV7ctRhpkFdKwCQBAATOL5E4d2M7r5vDY4oKw" />
     <title>Placements & Success Stories | DigiCoders Academy Lucknow</title>
     <meta name="description"
-        content="Explore student success stories, hiring partners, offer letters & placement statistics at DigiCoders Academy Lucknow. 95% placement support with 5000+ placed students.">
+        content="Explore student success stories, hiring partners, offer letters & placement statistics at DigiCoders Academy Lucknow. 100% placement support with 5000+ placed students.">
 
     <!-- Google Fonts: Inter & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,11 +106,11 @@
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
 
-                            <button onclick="openModal('brochureModal')"
+                            <a href="{{ route('contact') }}"
                                 class="bg-white hover:bg-slate-50 text-[#111111] border border-slate-300 px-6 py-3.5 rounded-[6px] text-xs sm:text-sm font-extrabold transition-all shadow-2xs flex items-center gap-2 cursor-pointer">
-                                <i data-lucide="download" class="w-4 h-4 text-[#F58220]"></i>
-                                <span>Download Placement Report</span>
-                            </button>
+                                <i data-lucide="headset" class="w-4 h-4 text-[#F58220]"></i>
+                                <span>Talk to Expert</span>
+                            </a>
                         </div>
 
                     </div>
@@ -126,13 +126,13 @@
                                     class="w-full h-[280px] sm:h-[320px] object-cover rounded-[6px]">
                             </div>
 
-                            <!-- Floating Stat Card 1: 95% Placement Support -->
+                            <!-- Floating Stat Card 1: Dedicated Placement Support -->
                             <div class="absolute -top-4 -left-4 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-[6px] p-3 shadow-lg flex items-center gap-3 z-20">
                                 <div class="w-9 h-9 rounded-full bg-emerald-50 text-[#00A651] flex items-center justify-center shrink-0">
                                     <i data-lucide="award" class="w-5 h-5"></i>
                                 </div>
                                 <div>
-                                    <p class="text-sm font-extrabold text-[#111111] font-heading">95%</p>
+                                    <p class="text-sm font-extrabold text-[#111111] font-heading">Dedicated</p>
                                     <p class="text-[10px] font-bold text-[#555555]">Placement Support</p>
                                 </div>
                             </div>
@@ -352,12 +352,6 @@
                             <i data-lucide="headset" class="w-4 h-4 text-[#111111]"></i>
                             <span>Talk to Expert</span>
                         </a>
-
-                        <button onclick="openModal('brochureModal')"
-                            class="bg-[#F58220] hover:bg-[#d96f14] text-white px-7 py-3.5 rounded-[6px] text-xs sm:text-sm font-extrabold transition-all shadow-md flex items-center gap-2 cursor-pointer">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                            <span>Download Placement Brochure</span>
-                        </button>
                     </div>
 
                 </div>

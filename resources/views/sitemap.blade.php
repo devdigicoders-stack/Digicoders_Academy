@@ -62,7 +62,7 @@
                         <ul class="space-y-2 text-xs text-[#555555]">
                             <li><a href="{{ route('home') }}" class="hover:text-[#00A651] font-medium">Home Page</a></li>
                             <li><a href="{{ route('about') }}" class="hover:text-[#00A651] font-medium">About Academy</a></li>
-                            <li><a href="{{ route('admissions') }}" class="hover:text-[#00A651] font-medium">Admissions 2026</a></li>
+                            <li><a href="{{ route('admissions') }}" class="hover:text-[#00A651] font-medium">Admissions 2027</a></li>
                             <li><a href="{{ route('placements') }}" class="hover:text-[#00A651] font-medium">Placements & Success Stories</a></li>
                             <li><a href="{{ route('student-life') }}" class="hover:text-[#00A651] font-medium">Student Life</a></li>
                             <li><a href="{{ route('gallery') }}" class="hover:text-[#00A651] font-medium">Campus Gallery</a></li>
@@ -79,6 +79,7 @@
                         </div>
                         <ul class="space-y-2 text-xs text-[#555555]">
                             <li><a href="{{ route('courses.index') }}" class="hover:text-[#F58220] font-medium">All Courses Overview</a></li>
+                            <li><a href="{{ route('courses.ccc') }}" class="hover:text-[#F58220] font-medium">CCC (3 Month Computer Course)</a></li>
                             <li><a href="{{ route('courses.adca') }}" class="hover:text-[#F58220] font-medium">ADCA (1 Year Computer Diploma)</a></li>
                             <li><a href="{{ route('courses.dca') }}" class="hover:text-[#F58220] font-medium">DCA (6 Month Computer Diploma)</a></li>
                             <li><a href="{{ route('courses.adwd') }}" class="hover:text-[#F58220] font-medium">ADWD (Full-Stack Web Development)</a></li>

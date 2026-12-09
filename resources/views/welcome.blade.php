@@ -139,7 +139,7 @@
 
         <!-- 1. LUXURY HERO SECTION (BACKGROUND EXTENDS ALL THE WAY TO TOP 0PX BEHIND TOPBAR & NAVBAR) -->
         <section id="hero"
-            class="relative w-full min-h-screen lg:h-[100vh] flex flex-col justify-between pt-[122px] sm:pt-[145px] pb-5 overflow-hidden bg-cover bg-center bg-no-repeat"
+            class="relative w-full min-h-screen lg:min-h-[100vh] flex flex-col justify-between pt-[122px] sm:pt-[145px] pb-6 overflow-hidden bg-cover bg-center bg-no-repeat"
             style="background-image: url('{{ asset('images/hero-bg.png') }}');">
 
             <!-- 1400px Main Container -->
@@ -152,12 +152,12 @@
                     <!-- LEFT CONTENT (45% Width -> 5 columns, perfectly below floating navbar) -->
                     <div class="lg:col-span-5 space-y-3 sm:space-y-4 pt-1 sm:pt-2">
 
-                        <!-- Small Badge: Admissions Open 2026 -->
+                        <!-- Small Badge: Admissions Open 2027 -->
                         <div
                             class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 rounded-[6px] bg-white/85 backdrop-blur-md border border-white/90 shadow-xs text-[10px] sm:text-[11px] font-semibold">
                             <span class="w-2 h-2 rounded-full bg-[#00A651] animate-pulse"></span>
                             <span
-                                class="text-[#18181B] font-bold uppercase tracking-wider">{{ $settings['home_hero_badge'] ?? 'Admissions Open 2026' }}</span>
+                                class="text-[#18181B] font-bold uppercase tracking-wider">{{ $settings['home_hero_badge'] ?? 'Admissions Open 2027' }}</span>
                         </div>
 
                         <!-- Huge Heading: Build Skills That Build Careers. -->
@@ -171,7 +171,7 @@
                             {{ $settings['home_hero_subtitle'] ?? 'Join DigiCoders Academy for industry-focused diploma programmes with practical learning, experienced trainers and recognised certification.' }}
                         </p>
 
-                        <!-- 3 Action Buttons (Glass Style Mobile Friendly) -->
+                        <!-- 2 Action Buttons (Glass Style Mobile Friendly) -->
                         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
                             <!-- Apply Now -->
                             <a href="{{ route('admissions') }}"
@@ -179,13 +179,6 @@
                                 <span>Apply Now</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                             </a>
-
-                            <!-- Download Brochure -->
-                            <button onclick="openModal('brochureModal')"
-                                class="btn-glass-secondary px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                                <span>Brochure</span>
-                                <i data-lucide="download" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00A651]"></i>
-                            </button>
 
                             <!-- Book Free Counselling -> Talk to Expert -->
                             <a href="{{ route('contact') }}"
@@ -222,90 +215,89 @@
 
                     </div>
 
-                    <!-- RIGHT VISUAL (55% Width -> 7 columns with Stationary Student Visual) -->
+                    <!-- RIGHT VISUAL (55% Width -> 7 columns with Framed Practical Lab Photo) -->
                     <div
-                        class="lg:col-span-7 relative h-[320px] sm:h-[420px] lg:h-[450px] flex items-end justify-center">
+                        class="lg:col-span-7 relative flex items-center justify-center py-4 lg:py-2">
 
-                        <!-- CENTER CIRCLE RINGS BEHIND STUDENTS -->
-                        <!-- 1. Center Frosted Circle Ring -->
+                        <!-- AMBIENT BACKDROP GLOWS & ORBIT RING -->
                         <div
-                            class="absolute w-[260px] h-[260px] sm:w-[400px] sm:h-[400px] lg:w-[430px] lg:h-[430px] rounded-full bg-white/45 backdrop-blur-2xl border border-white/80 shadow-inner top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0">
+                            class="absolute w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] rounded-full bg-[#00A651]/12 blur-3xl -top-6 -right-4 pointer-events-none z-0">
+                        </div>
+                        <div
+                            class="absolute w-[260px] h-[260px] sm:w-[380px] sm:h-[380px] rounded-full bg-[#F58220]/12 blur-3xl -bottom-6 -left-4 pointer-events-none z-0">
                         </div>
 
-                        <!-- 2. Thin Dashed Orbit Ring -->
-                        <div
-                            class="absolute w-[300px] h-[300px] sm:w-[460px] sm:h-[460px] lg:w-[490px] lg:h-[490px] rounded-full border-2 border-dashed border-white/80 animate-spin-slow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0">
-                        </div>
-
-                        <!-- MAIN STUDENTS TRANSPARENT PNG IMAGE (Stationary / Fixed, no floating motion!) -->
-                        <div class="relative z-10 h-[95%] lg:h-[98%] flex items-end justify-center">
-                            <img src="{{ asset('images/students.png') }}" alt="DigiCoders Academy Successful Students"
-                                class="h-full w-auto object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.12)]">
-                        </div>
-
-                        <!-- 5 FLOATING BADGES ARRANGED IN A PERFECT CIRCULAR ORBIT SAFELY BELOW NAVBAR -->
-
-                        <!-- Card 1: 100+ Live Projects (Top-Left 10 o'clock position) -->
-                        <div
-                            class="absolute top-1 left-0 sm:left-4 lg:left-6 z-20 glass-hero-card p-2 sm:p-3 rounded-[18px] sm:rounded-[22px] flex items-center gap-1.5 sm:gap-2 animate-float shadow-lg">
+                        <!-- FRAMED GLASS CARD WITH STUDENT COLLABORATION PHOTO -->
+                        <div class="relative z-10 w-full max-w-[600px]">
                             <div
-                                class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-50 text-[#00A651] flex items-center justify-center shrink-0">
-                                <i data-lucide="laptop" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                class="p-2 sm:p-2.5 rounded-[20px] sm:rounded-[24px] bg-white/85 backdrop-blur-2xl border-2 border-white shadow-[0_25px_60px_-15px_rgba(15,23,42,0.18)]">
+                                <img src="{{ asset('images/hero-students.jpg') }}"
+                                    alt="DigiCoders Academy Students Learning Together on Laptop"
+                                    class="w-full aspect-[16/10] object-cover object-center rounded-[14px] sm:rounded-[18px] block">
                             </div>
-                            <div>
-                                <p class="text-[11px] sm:text-xs font-black text-[#18181B] font-heading leading-tight">
-                                    100+</p>
-                                <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Live Projects</p>
-                            </div>
-                        </div>
 
-                        <!-- Card 2: 50+ Expert Trainers (Top-Right 2 o'clock position) -->
-                        <div
-                            class="absolute top-2 right-0 sm:right-4 lg:right-6 z-20 glass-hero-card p-2 sm:p-3 rounded-[18px] sm:rounded-[22px] flex items-center gap-1.5 sm:gap-2 animate-float-reverse shadow-lg">
+                            <!-- Card 1: 100+ Live Projects (Top-Left Corner) -->
                             <div
-                                class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-orange-50 text-[#F58220] flex items-center justify-center shrink-0">
-                                <i data-lucide="award" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                class="absolute -top-4 left-3 sm:left-5 z-20 glass-hero-card p-2 sm:p-3 rounded-[16px] sm:rounded-[20px] flex items-center gap-1.5 sm:gap-2 animate-float shadow-lg">
+                                <div
+                                    class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-50 text-[#00A651] flex items-center justify-center shrink-0">
+                                    <i data-lucide="laptop" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] sm:text-xs font-black text-[#18181B] font-heading leading-tight">
+                                        100+</p>
+                                    <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Live Projects</p>
+                                </div>
                             </div>
-                            <div>
-                                <p class="text-[11px] sm:text-xs font-black text-[#18181B] font-heading leading-tight">
-                                    50+</p>
-                                <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Expert Trainers</p>
-                            </div>
-                        </div>
 
-                        <!-- Card 3: 5000+ Students Trained (Mid-Left 9 o'clock position) -->
-                        <div
-                            class="absolute top-[42%] -left-2 sm:-left-2 lg:left-0 -translate-y-1/2 z-20 glass-hero-card p-2 sm:p-3 rounded-[18px] sm:rounded-[22px] animate-float shadow-lg">
-                            <p class="text-[11px] sm:text-xs font-black text-[#F58220] font-heading leading-tight">5000+
-                            </p>
-                            <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Students Trained</p>
-                        </div>
-
-                        <!-- Card 4: 95% Placement Support (Bottom-Left 7 o'clock position) -->
-                        <div
-                            class="absolute bottom-6 left-0 sm:left-4 lg:left-6 z-20 glass-hero-card p-2 sm:p-3 rounded-[18px] sm:rounded-[22px] flex items-center gap-1.5 sm:gap-2 animate-float-reverse shadow-lg">
+                            <!-- Card 2: 50+ Expert Trainers (Top-Right Corner) -->
                             <div
-                                class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-50 text-[#00A651] flex items-center justify-center shrink-0">
-                                <i data-lucide="trending-up" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                class="absolute -top-4 right-3 sm:right-5 z-20 glass-hero-card p-2 sm:p-3 rounded-[16px] sm:rounded-[20px] flex items-center gap-1.5 sm:gap-2 animate-float-reverse shadow-lg">
+                                <div
+                                    class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-orange-50 text-[#F58220] flex items-center justify-center shrink-0">
+                                    <i data-lucide="award" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] sm:text-xs font-black text-[#18181B] font-heading leading-tight">
+                                        50+</p>
+                                    <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Expert Trainers</p>
+                                </div>
                             </div>
-                            <div>
-                                <p class="text-[11px] sm:text-xs font-black text-[#18181B] font-heading leading-tight">
-                                    95%</p>
-                                <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Placement Support</p>
-                            </div>
-                        </div>
 
-                        <!-- Card 5: 100% Practical Learning (Bottom-Right 5 o'clock position) -->
-                        <div
-                            class="absolute bottom-8 right-0 sm:right-4 lg:right-6 z-20 glass-hero-card p-2 sm:p-3 rounded-[18px] sm:rounded-[22px] flex items-center gap-1.5 sm:gap-2 animate-float shadow-lg">
+                            <!-- Card 3: 5000+ Students Trained (Mid-Left Edge) -->
                             <div
-                                class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-50 text-[#00A651] flex items-center justify-center shrink-0">
-                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                class="hidden sm:block absolute top-1/2 -left-4 lg:-left-6 -translate-y-1/2 z-20 glass-hero-card p-2.5 sm:p-3 rounded-[16px] sm:rounded-[20px] animate-float shadow-lg">
+                                <p class="text-[11px] sm:text-xs font-black text-[#F58220] font-heading leading-tight">5000+
+                                </p>
+                                <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Students Trained</p>
                             </div>
-                            <div>
-                                <p class="text-[11px] sm:text-xs font-black text-[#18181B] font-heading leading-tight">
-                                    100%</p>
-                                <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Practical Learning</p>
+
+                            <!-- Card 4: Career-Focused Training (Bottom-Left Corner) -->
+                            <div
+                                class="absolute -bottom-4 left-3 sm:left-6 z-20 glass-hero-card p-2 sm:p-3 rounded-[16px] sm:rounded-[20px] flex items-center gap-1.5 sm:gap-2 animate-float-reverse shadow-lg">
+                                <div
+                                    class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-50 text-[#00A651] flex items-center justify-center shrink-0">
+                                    <i data-lucide="trending-up" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] sm:text-xs font-black text-[#18181B] font-heading leading-tight">
+                                        Job-Ready</p>
+                                    <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Skill Training</p>
+                                </div>
+                            </div>
+
+                            <!-- Card 5: 100% Practical Learning (Bottom-Right Corner) -->
+                            <div
+                                class="absolute -bottom-4 right-3 sm:right-6 z-20 glass-hero-card p-2 sm:p-3 rounded-[16px] sm:rounded-[20px] flex items-center gap-1.5 sm:gap-2 animate-float shadow-lg">
+                                <div
+                                    class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-50 text-[#00A651] flex items-center justify-center shrink-0">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] sm:text-xs font-black text-[#18181B] font-heading leading-tight">
+                                        100%</p>
+                                    <p class="text-[8px] sm:text-[9px] font-semibold text-[#64748B]">Practical Learning</p>
+                                </div>
                             </div>
                         </div>
 
@@ -313,8 +305,8 @@
 
                 </div>
 
-                <!-- BOTTOM STATISTICS FLOATING GLASS PANEL (TOUCHING STUDENTS FEET + SHINING GLASS BORDER & BLUR) -->
-                <div class="-mt-4 relative z-20">
+                <!-- BOTTOM STATISTICS FLOATING GLASS PANEL (SHINING GLASS BORDER & BLUR) -->
+                <div class="mt-6 lg:mt-4 relative z-20">
                     <div
                         class="p-3 sm:p-4 rounded-[6px] bg-white/80 backdrop-blur-2xl border-2 border-white/90 shadow-[0_20px_50px_rgba(0,166,81,0.12),0_0_30px_rgba(255,255,255,0.9)]">
                         <div
@@ -345,27 +337,27 @@
                                 </div>
                             </div>
 
-                            <!-- Stat 3: 95% Placement -->
+                            <!-- Stat 3: 100% Practical -->
                             <div class="flex items-center justify-center gap-2.5 sm:gap-3 pt-1.5 md:pt-0">
                                 <div
                                     class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 text-[#00A651] flex items-center justify-center shrink-0">
                                     <i data-lucide="line-chart" class="w-4 h-4 sm:w-4.5 sm:h-4.5"></i>
                                 </div>
                                 <div>
-                                    <p class="text-lg sm:text-2xl font-black text-[#18181B] font-heading">95%</p>
-                                    <p class="text-[10px] sm:text-[11px] font-semibold text-[#64748B]">Placement</p>
+                                    <p class="text-lg sm:text-2xl font-black text-[#18181B] font-heading">100%</p>
+                                    <p class="text-[10px] sm:text-[11px] font-semibold text-[#64748B]">Practical</p>
                                 </div>
                             </div>
 
-                            <!-- Stat 4: 10+ Years -->
+                            <!-- Stat 4: 8+ Years Company Experience -->
                             <div class="flex items-center justify-center gap-2.5 sm:gap-3 pt-1.5 md:pt-0">
                                 <div
                                     class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-orange-50 text-[#F58220] flex items-center justify-center shrink-0">
                                     <i data-lucide="award" class="w-4 h-4 sm:w-4.5 sm:h-4.5"></i>
                                 </div>
                                 <div>
-                                    <p class="text-lg sm:text-2xl font-black text-[#18181B] font-heading">10+</p>
-                                    <p class="text-[10px] sm:text-[11px] font-semibold text-[#64748B]">Years</p>
+                                    <p class="text-lg sm:text-2xl font-black text-[#18181B] font-heading">8+ Years</p>
+                                    <p class="text-[10px] sm:text-[11px] font-semibold text-[#64748B]">Company Experience</p>
                                 </div>
                             </div>
 
@@ -483,8 +475,43 @@
                 </button>
             </div>
 
-            <!-- 6 Course Cards Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            <!-- Course Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+                <!-- Course 0: CCC -->
+                <div class="ref-card rounded-2xl bg-white overflow-hidden ref-card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-16/10 w-full overflow-hidden bg-slate-100">
+                            <img src="{{ asset('images/courses/dca.jpg') }}" alt="CCC"
+                                class="w-full h-full object-cover">
+                            <span
+                                class="absolute top-2 left-2 bg-[#F58220] text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-md">3
+                                MONTHS</span>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            <h3 class="text-sm font-black text-[#18181B] font-heading leading-tight">CCC</h3>
+                            <p class="text-[10px] text-[#64748B] leading-tight">Course on Computer Concepts</p>
+
+                            <div class="space-y-1 pt-1 text-[10px] text-[#64748B] font-medium">
+                                <p class="flex items-center gap-1">
+                                    <i data-lucide="clock" class="w-3 h-3 text-[#F58220]"></i>
+                                    <span>Duration: 3 Months</span>
+                                </p>
+                                <p class="flex items-center gap-1">
+                                    <i data-lucide="check-circle" class="w-3 h-3 text-[#F58220]"></i>
+                                    <span>Eligibility: 10th Pass</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-2">
+                        <a href="{{ route('courses.ccc') }}"
+                            class="text-xs font-bold text-[#18181B] hover:text-[#00A651] flex items-center gap-1 cursor-pointer">
+                            <span>Know More</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
 
                 <!-- Course 1: DCA -->
                 <div class="ref-card rounded-2xl bg-white overflow-hidden ref-card-hover flex flex-col justify-between">
@@ -861,12 +888,12 @@
                             </div>
                         </div>
 
-                        <!-- Card 4: Placement Rate -->
+                        <!-- Card 4: Practical Labs -->
                         <div
                             class="bg-white/10 backdrop-blur-md p-4 rounded-[6px] border border-white/10 flex flex-col justify-between">
                             <div>
-                                <p class="text-[10px] font-medium text-slate-300">Placement Rate</p>
-                                <p class="text-xl sm:text-2xl font-black font-heading mt-1 text-white">95%</p>
+                                <p class="text-[10px] font-medium text-slate-300">Practical Labs</p>
+                                <p class="text-xl sm:text-2xl font-black font-heading mt-1 text-white">100%</p>
                             </div>
                             <div class="self-end mt-2">
                                 <i data-lucide="pie-chart" class="w-5 h-5 text-[#00A651]"></i>
@@ -1001,69 +1028,6 @@
             </div>
         </section>
 
-        <!-- 7. LIFE AT DIGICODERS ACADEMY (CAMPUS GALLERY) -->
-        <section id="gallery" class="px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-12">
-
-            <!-- Gallery Header Bar with Top-Right "VIEW ALL GALLERY" Button -->
-            <div class="flex items-end justify-between gap-4 mb-8">
-                <div>
-                    <span class="text-xs font-black uppercase tracking-wider text-[#64748B]">
-                        CAMPUS <span class="text-[#00A651]">GALLERY</span>
-                    </span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-[#18181B] font-heading tracking-tight mt-1">
-                        Life at <span class="text-[#F58220]">DigiCoders</span> <span
-                            class="text-[#00A651]">Academy</span>
-                    </h2>
-                </div>
-
-                <button onclick="openModal('applyModal')"
-                    class="px-5 py-2.5 rounded-[6px] border-2 border-[#00A651]/40 text-[#18181B] hover:border-[#F58220] hover:text-[#F58220] transition-colors text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 cursor-pointer bg-white shadow-xs shrink-0">
-                    <span>VIEW ALL GALLERY</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-[#F58220]"></i>
-                </button>
-            </div>
-
-            <!-- 5 Image Cards Grid (Exact 5 Images Row) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-
-                <!-- Image 1: Interactive Classroom Lecture -->
-                <div class="ref-card rounded-[6px] overflow-hidden aspect-4/3 bg-slate-100 group shadow-md">
-                    <img src="{{ asset('images/gallery/digicoders-academy-coding-classroom-lecture.jpg') }}"
-                        alt="DigiCoders Academy Interactive Coding Classroom Lecture"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-
-                <!-- Image 2: Student Certificate Achievement -->
-                <div class="ref-card rounded-[6px] overflow-hidden aspect-4/3 bg-slate-100 group shadow-md">
-                    <img src="{{ asset('images/gallery/digicoders-student-course-completion-certificate.jpg') }}"
-                        alt="DigiCoders Academy Student Course Completion Certificate Award"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-
-                <!-- Image 3: Group Coding Discussion -->
-                <div class="ref-card rounded-[6px] overflow-hidden aspect-4/3 bg-slate-100 group shadow-md">
-                    <img src="{{ asset('images/gallery/digicoders-students-group-coding-discussion.jpg') }}"
-                        alt="DigiCoders Students Group Project Collaboration & Discussion"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-
-                <!-- Image 4: Programming Lab Session -->
-                <div class="ref-card rounded-[6px] overflow-hidden aspect-4/3 bg-slate-100 group shadow-md">
-                    <img src="{{ asset('images/gallery/digicoders-academy-programming-lab-session.jpg') }}"
-                        alt="DigiCoders Academy Hands-on Programming Lab Session"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-
-                <!-- Image 5: Computer Lab Practical Learning -->
-                <div class="ref-card rounded-[6px] overflow-hidden aspect-4/3 bg-slate-100 group shadow-md">
-                    <img src="{{ asset('images/gallery/digicoders-computer-lab-practical-learning.jpg') }}"
-                        alt="DigiCoders Computer Lab Practical Software Development Training"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-
-            </div>
-        </section>
-
         <!-- 12. UPCOMING BATCHES SECTION (Swiper.js Continuous Auto-Scroll Slider) -->
         <section id="batches" class="px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-14 relative overflow-hidden">
             <!-- Background Glass Orbs -->
@@ -1079,7 +1043,7 @@
                     <span
                         class="px-3 py-1 rounded-[6px] text-[10px] font-extrabold uppercase tracking-wider bg-[#F58220]/10 text-[#F58220] inline-flex items-center gap-1.5 mb-2">
                         <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                        <span>ADMISSIONS 2026</span>
+                        <span>ADMISSIONS 2027</span>
                     </span>
                     <h2 class="text-2xl sm:text-4xl font-extrabold text-[#18181B] font-heading tracking-tight">
                         Upcoming <span class="text-[#F58220]">New</span> <span class="text-[#00A651]">Batches</span>
@@ -1109,6 +1073,57 @@
             <div class="swiper batchSwiper relative z-10 !pb-6">
                 <div class="swiper-wrapper">
 
+                    <!-- Batch Card 0: CCC -->
+                    <div class="swiper-slide h-auto">
+                        <div
+                            class="ref-card rounded-[6px] bg-white/90 backdrop-blur-xl ref-card-hover border border-white/80 shadow-lg flex flex-col justify-between h-full overflow-hidden">
+                            <div class="space-y-3">
+                                <div class="relative aspect-16/10 w-full overflow-hidden bg-slate-100">
+                                    <img src="{{ asset('images/courses/dca.jpg') }}" alt="CCC Batch"
+                                        class="w-full h-full object-cover">
+                                    <span
+                                        class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-[6px] text-[10px] font-bold bg-[#00A651] text-white shadow-md">
+                                        3 Months Course
+                                    </span>
+                                    <span
+                                        class="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-[6px] text-[10px] font-bold bg-white/90 text-[#F58220] shadow-md backdrop-blur-sm">
+                                        <span class="w-2 h-2 rounded-full bg-[#F58220] animate-ping"></span>
+                                        5 Seats Left
+                                    </span>
+                                </div>
+                                <div class="p-5 space-y-3">
+                                    <div>
+                                        <h3 class="text-lg font-black text-[#18181B] font-heading">CCC</h3>
+                                        <p class="text-xs text-[#64748B]">Course on Computer Concepts</p>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
+                                        <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
+                                            <p class="text-[10px] text-[#64748B] font-medium">Batch Start</p>
+                                            <p class="font-bold text-[#18181B] flex items-center gap-1 mt-0.5">
+                                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#F58220]"></i>
+                                                <span>Next Week Start</span>
+                                            </p>
+                                        </div>
+                                        <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
+                                            <p class="text-[10px] text-[#64748B] font-medium">Timing</p>
+                                            <p class="font-bold text-[#18181B] flex items-center gap-1 mt-0.5">
+                                                <i data-lucide="sun" class="w-3.5 h-3.5 text-[#00A651]"></i>
+                                                <span>Morning Batch</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-5 pb-5 pt-0">
+                                <a href="{{ route('admissions') }}"
+                                    class="w-full btn-orange py-2.5 rounded-[6px] text-xs font-bold flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+                                    <span>Apply For CCC</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Batch Card 1: ADCA -->
                     <div class="swiper-slide h-auto">
                         <div
@@ -1134,10 +1149,10 @@
                                     </div>
                                     <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
-                                            <p class="text-[10px] text-[#64748B] font-medium">Start Date</p>
+                                            <p class="text-[10px] text-[#64748B] font-medium">Batch Start</p>
                                             <p class="font-bold text-[#18181B] flex items-center gap-1 mt-0.5">
                                                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                                                <span>15 August</span>
+                                                <span>Next Week Start</span>
                                             </p>
                                         </div>
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
@@ -1185,10 +1200,10 @@
                                     </div>
                                     <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
-                                            <p class="text-[10px] text-[#64748B] font-medium">Start Date</p>
+                                            <p class="text-[10px] text-[#64748B] font-medium">Batch Start</p>
                                             <p class="font-bold text-[#18181B] flex items-center gap-1 mt-0.5">
                                                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                                                <span>20 August</span>
+                                                <span>Next Week Start</span>
                                             </p>
                                         </div>
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
@@ -1237,10 +1252,10 @@
                                     </div>
                                     <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
-                                            <p class="text-[10px] text-[#64748B] font-medium">Start Date</p>
+                                            <p class="text-[10px] text-[#64748B] font-medium">Batch Start</p>
                                             <p class="font-bold text-[#18181B] flex items-center gap-1 mt-0.5">
                                                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                                                <span>25 August</span>
+                                                <span>Next Week Start</span>
                                             </p>
                                         </div>
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
@@ -1289,10 +1304,10 @@
                                     </div>
                                     <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
-                                            <p class="text-[10px] text-[#64748B] font-medium">Start Date</p>
+                                            <p class="text-[10px] text-[#64748B] font-medium">Batch Start</p>
                                             <p class="font-bold text-[#18181B] flex items-center gap-1 mt-0.5">
                                                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                                                <span>1 September</span>
+                                                <span>Next Week Start</span>
                                             </p>
                                         </div>
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
@@ -1341,10 +1356,10 @@
                                     </div>
                                     <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
-                                            <p class="text-[10px] text-[#64748B] font-medium">Start Date</p>
+                                            <p class="text-[10px] text-[#64748B] font-medium">Batch Start</p>
                                             <p class="font-bold text-[#18181B] flex items-center gap-1 mt-0.5">
                                                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                                                <span>5 September</span>
+                                                <span>Next Week Start</span>
                                             </p>
                                         </div>
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
@@ -1392,10 +1407,10 @@
                                     </div>
                                     <div class="grid grid-cols-2 gap-2.5 pt-1 text-xs">
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
-                                            <p class="text-[10px] text-[#64748B] font-medium">Start Date</p>
+                                            <p class="text-[10px] text-[#64748B] font-medium">Batch Start</p>
                                             <p class="font-bold text-[#18181B] flex items-center gap-1 mt-0.5">
                                                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                                                <span>10 September</span>
+                                                <span>Next Week Start</span>
                                             </p>
                                         </div>
                                         <div class="p-2.5 rounded-[6px] bg-slate-50 border border-slate-100">
@@ -1493,6 +1508,7 @@
                                 <select name="course"
                                     class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-medium text-[#64748B] focus:outline-none focus:border-[#00A651]">
                                     <option value="General Enquiry">Choose a course</option>
+                                    <option value="CCC">CCC (3 Months)</option>
                                     <option value="DCA">DCA (6 Months)</option>
                                     <option value="Advanced Excel">Advanced Excel & MIS</option>
                                     <option value="Web Designing">Web Designing</option>
@@ -1630,10 +1646,10 @@
             </div>
         </section>
 
-        <!-- 14. FINAL CTA SECTION (Left CTA Content + Right Google Map) -->
+        <!-- 14. FINAL CTA SECTION -->
         <section id="cta" class="px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto py-16 relative">
             <div
-                class="ref-card p-6 sm:p-10 lg:p-12 rounded-[6px] bg-gradient-to-r from-orange-500/10 via-emerald-500/10 to-amber-500/10 backdrop-blur-2xl border border-white/90 shadow-2xl relative overflow-hidden">
+                class="ref-card p-8 sm:p-12 lg:p-14 rounded-[6px] bg-gradient-to-r from-orange-500/10 via-emerald-500/10 to-amber-500/10 backdrop-blur-2xl border border-white/90 shadow-2xl relative overflow-hidden">
 
                 <!-- Floating Background Glass Orbs inside CTA Banner -->
                 <div
@@ -1643,85 +1659,37 @@
                     class="absolute -bottom-24 -right-24 w-80 h-80 bg-[#00A651]/20 rounded-full blur-3xl pointer-events-none">
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="max-w-3xl mx-auto text-center space-y-5 relative z-10">
+                    <span
+                        class="px-3 py-1 rounded-[6px] text-[10px] font-extrabold uppercase tracking-wider bg-white/80 text-[#F58220] shadow-sm inline-flex items-center gap-1.5">
+                        <i data-lucide="rocket" class="w-3.5 h-3.5 text-[#F58220]"></i>
+                        <span>ADMISSIONS OPEN 2027</span>
+                    </span>
 
-                    <!-- Left CTA Content (lg:col-span-7) -->
-                    <div class="lg:col-span-7 space-y-4 text-left">
-                        <span
-                            class="px-3 py-1 rounded-[6px] text-[10px] font-extrabold uppercase tracking-wider bg-white/80 text-[#F58220] shadow-sm inline-flex items-center gap-1.5">
-                            <i data-lucide="rocket" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                            <span>ADMISSIONS OPEN 2026</span>
-                        </span>
+                    <h2
+                        class="text-2xl sm:text-4xl lg:text-5xl font-black text-[#18181B] font-heading tracking-tight leading-tight">
+                        Ready To Build Your <span class="text-[#F58220]">IT &amp; Digital</span> <span
+                            class="text-[#00A651]">Career?</span>
+                    </h2>
 
-                        <h2
-                            class="text-2xl sm:text-4xl lg:text-5xl font-black text-[#18181B] font-heading tracking-tight leading-tight">
-                            Ready To Build Your <span class="text-[#F58220]">Software & Tech</span> <span
-                                class="text-[#00A651]">Career?</span>
-                        </h2>
+                    <p class="text-xs sm:text-sm text-[#64748B] leading-relaxed max-w-xl mx-auto">
+                        Take the first step towards a high-paying career. Learn from experts, build live projects, and
+                        get guaranteed 100% placement support.
+                    </p>
 
-                        <p class="text-xs sm:text-sm text-[#64748B] leading-relaxed">
-                            Take the first step towards a high-paying career. Learn from experts, build live projects,
-                            and
-                            get guaranteed 100% placement support.
-                        </p>
-
-                        <!-- 3 Action CTA Buttons -->
-                        <div class="flex flex-wrap items-center gap-3 pt-3">
-                            <a href="{{ route('admissions') }}"
-                                class="btn-orange px-6 sm:px-7 py-3 rounded-[6px] text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 cursor-pointer">
-                                <span>Apply Now</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
-                            <a href="{{ route('contact') }}"
-                                class="btn-green px-6 sm:px-7 py-3 rounded-[6px] text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 cursor-pointer">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Talk to Expert</span>
-                            </a>
-                            <button onclick="openModal('brochureModal')"
-                                class="ref-pill px-6 sm:px-7 py-3 rounded-[6px] text-xs sm:text-sm font-bold text-[#18181B] hover:text-[#F58220] shadow-md flex items-center gap-2 cursor-pointer">
-                                <i data-lucide="download" class="w-4 h-4 text-[#F58220]"></i>
-                                <span>Brochure</span>
-                            </button>
-                        </div>
+                    <!-- Action CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <a href="{{ route('admissions') }}"
+                            class="btn-orange px-6 sm:px-7 py-3 rounded-[6px] text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 cursor-pointer">
+                            <span>Apply Now</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="{{ route('contact') }}"
+                            class="btn-green px-6 sm:px-7 py-3 rounded-[6px] text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Talk to Expert</span>
+                        </a>
                     </div>
-
-                    <!-- Right Google Map (lg:col-span-5) -->
-                    <div class="lg:col-span-5">
-                        <div
-                            class="rounded-[6px] overflow-hidden border border-white/80 shadow-2xl h-[260px] sm:h-[300px] bg-slate-900 relative group">
-                            <!-- Floating Tag on Map -->
-                            <div
-                                class="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-[6px] text-[11px] font-bold text-[#18181B] shadow-md flex items-center gap-1.5 border border-slate-200">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                                <span>{{ $settings['office_lucknow_title'] ?? 'N/A' }}</span>
-                            </div>
-
-                            @if(!empty($settings['site_map_iframe']))
-                                @if(str_contains($settings['site_map_iframe'], '<iframe'))
-                                    <div
-                                        class="w-full h-full [&_iframe]:w-full [&_iframe]:h-full [&_iframe]:border-0 opacity-90 group-hover:opacity-100 transition-opacity">
-                                        {!! $settings['site_map_iframe'] !!}
-                                    </div>
-                                @else
-                                    <iframe src="{{ $settings['site_map_iframe'] }}"
-                                        class="w-full h-full border-0 opacity-90 group-hover:opacity-100 transition-opacity"
-                                        allowfullscreen="" loading="lazy"
-                                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                                @endif
-                            @elseif(!empty($settings['office_lucknow_map_link']))
-                                <iframe src="{{ $settings['office_lucknow_map_link'] }}"
-                                    class="w-full h-full border-0 opacity-90 group-hover:opacity-100 transition-opacity"
-                                    allowfullscreen="" loading="lazy"
-                                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                            @else
-                                <div
-                                    class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-semibold p-4 text-center">
-                                    <span>Map Location Not Configured</span>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>

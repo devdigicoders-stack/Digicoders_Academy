@@ -587,12 +587,6 @@
                             <i data-lucide="headset" class="w-4 h-4 text-[#111111]"></i>
                             <span>Apply Now</span>
                         </a>
-
-                        <button onclick="openModal('brochureModal')"
-                            class="bg-[#F58220] hover:bg-[#d96f14] text-white px-7 py-3.5 rounded-[6px] text-xs sm:text-sm font-extrabold transition-all shadow-md flex items-center gap-2 cursor-pointer">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                            <span>Download Brochure</span>
-                        </button>
                     </div>
 
                 </div>

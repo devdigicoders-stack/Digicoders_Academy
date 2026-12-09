@@ -85,11 +85,11 @@
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
 
-                            <button onclick="openModal('brochureModal')"
+                            <a href="{{ route('contact') }}"
                                 class="bg-white hover:bg-slate-50 text-[#111111] border border-slate-300/90 px-6 py-3.5 rounded-[6px] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-sm">
-                                <i data-lucide="download" class="w-4 h-4 text-[#F58220]"></i>
-                                <span>Download Syllabus</span>
-                            </button>
+                                <i data-lucide="headset" class="w-4 h-4 text-[#F58220]"></i>
+                                <span>Talk to Expert</span>
+                            </a>
                         </div>
 
                     </div>
@@ -626,6 +626,16 @@
             </div>
         </section>
 
+
+        <!-- COURSE USES SECTION -->
+        @include('courses.partials.course-uses', [
+            'courseName' => 'DCA Course',
+            'usesSubtitle' => 'Learn how the 6-Month DCA diploma prepares you for government exams, freelancing, and office jobs.',
+            'govtUse' => 'Accepted qualification for computer operator, clerk, data entry, and state/central government job verifications.',
+            'freelanceUse' => 'Offer document formatting, resume design, Excel sheet work, Hindi/English typing, and Canva graphics for freelance clients.',
+            'corporateUse' => 'Work efficiently in private offices, schools, banks, and companies as a Computer Operator or Back Office Executive.',
+            'certificateUse' => 'Receive an ISO 9001:2015 certified & verifiable DigiCoders Academy diploma valid for government and private sector jobs.',
+        ])
 
         <!-- 8️⃣ ADMISSION CTA BANNER (Enlarged Text & Image, 6px Rounded Buttons, Compact Height) -->
         <section id="admission-cta" class="py-10 sm:py-12 bg-white border-t border-slate-200/60 overflow-hidden">

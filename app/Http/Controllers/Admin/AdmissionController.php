@@ -19,23 +19,20 @@ class AdmissionController extends Controller
     {
         $query = Admission::query();
 
-        // 1. Search keyword (Name, Email, Aadhaar Number, School/College)
+        // 1. Search keyword (Name, Email)
         if ($request->filled('search')) {
             $search = trim($request->search);
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('aadhaar_number', 'like', "%{$search}%")
-                    ->orWhere('school_college_name', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%");
             });
         }
 
-        // 2. Mobile Filter (Phone, WhatsApp, Guardian Mobile)
+        // 2. Mobile Filter (Phone, Guardian Mobile)
         if ($request->filled('mobile')) {
             $mobile = trim($request->mobile);
             $query->where(function ($q) use ($mobile) {
                 $q->where('phone', 'like', "%{$mobile}%")
-                    ->orWhere('whatsapp_number', 'like', "%{$mobile}%")
                     ->orWhere('guardian_mobile', 'like', "%{$mobile}%");
             });
         }
@@ -83,17 +80,6 @@ class AdmissionController extends Controller
     {
         $validated = $this->validateAdmission($request);
 
-        $uploadPath = public_path('uploads/admissions');
-        if (! file_exists($uploadPath)) {
-            mkdir($uploadPath, 0777, true);
-        }
-
-        if ($request->hasFile('student_photo')) {
-            $photoName = 'photo_'.time().'_'.uniqid().'.'.$request->file('student_photo')->getClientOriginalExtension();
-            $request->file('student_photo')->move($uploadPath, $photoName);
-            $validated['student_photo'] = 'uploads/admissions/'.$photoName;
-        }
-
         $validated['source'] = 'Online Admission Form';
         $validated['status'] = 'new';
 
@@ -109,14 +95,11 @@ class AdmissionController extends Controller
             'course_name' => $admission->course_name,
             'mode' => $admission->mode,
             'phone' => $admission->phone,
-            'whatsapp_number' => $admission->whatsapp_number,
             'guardian_mobile' => $admission->guardian_mobile,
             'email' => $admission->email,
             'dob' => $admission->dob,
             'gender' => $admission->gender,
             'qualification' => $admission->qualification,
-            'school_college_name' => $admission->school_college_name,
-            'aadhaar_number' => $admission->aadhaar_number,
             'address' => $admission->address,
             'requestTime' => Carbon::now()->format('M d, Y h:i A'),
             'adminUrl' => route('admin.admissions.index'),
@@ -140,17 +123,6 @@ class AdmissionController extends Controller
     public function adminStore(Request $request)
     {
         $validated = $this->validateAdmission($request);
-
-        $uploadPath = public_path('uploads/admissions');
-        if (! file_exists($uploadPath)) {
-            mkdir($uploadPath, 0777, true);
-        }
-
-        if ($request->hasFile('student_photo')) {
-            $photoName = 'photo_'.time().'_'.uniqid().'.'.$request->file('student_photo')->getClientOriginalExtension();
-            $request->file('student_photo')->move($uploadPath, $photoName);
-            $validated['student_photo'] = 'uploads/admissions/'.$photoName;
-        }
 
         $validated['source'] = 'Admin Dashboard';
         $validated['status'] = 'new';
@@ -176,21 +148,6 @@ class AdmissionController extends Controller
     public function update(Request $request, Admission $admission)
     {
         $validated = $this->validateAdmission($request);
-
-        if ($request->hasFile('student_photo')) {
-            $uploadPath = public_path('uploads/admissions');
-            if (! file_exists($uploadPath)) {
-                mkdir($uploadPath, 0777, true);
-            }
-
-            if ($admission->student_photo && file_exists(public_path($admission->student_photo))) {
-                @unlink(public_path($admission->student_photo));
-            }
-
-            $photoName = 'photo_'.time().'_'.uniqid().'.'.$request->file('student_photo')->getClientOriginalExtension();
-            $request->file('student_photo')->move($uploadPath, $photoName);
-            $validated['student_photo'] = 'uploads/admissions/'.$photoName;
-        }
 
         if ($request->has('status')) {
             $validated['status'] = $request->status;
@@ -224,10 +181,6 @@ class AdmissionController extends Controller
      */
     public function destroy(Admission $admission)
     {
-        if ($admission->student_photo && file_exists(public_path($admission->student_photo))) {
-            @unlink(public_path($admission->student_photo));
-        }
-
         $admission->delete();
 
         return redirect()->route('admin.admissions.index')->with('success', 'Admission record deleted successfully!');
@@ -241,24 +194,18 @@ class AdmissionController extends Controller
         return $request->validate([
             'name' => 'required|string|max:255',
             'phone' => ['required', 'string', 'regex:/^[6-9]\d{9}$/'],
-            'whatsapp_number' => ['required', 'string', 'regex:/^[6-9]\d{9}$/'],
             'email' => 'nullable|email|max:255',
             'dob' => 'required|date',
             'gender' => 'required|string|max:20',
             'address' => 'required|string',
             'qualification' => 'required|string|max:100',
-            'school_college_name' => 'required|string|max:255',
             'course_name' => 'required|string|max:255',
             'father_name' => 'required|string|max:255',
             'guardian_mobile' => ['required', 'string', 'regex:/^[6-9]\d{9}$/'],
-            'aadhaar_number' => ['required', 'string', 'regex:/^\d{12}$/'],
             'mode' => 'required|string|max:50',
-            'student_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
         ], [
             'phone.regex' => 'Mobile number must start with 6, 7, 8, or 9 and be exactly 10 digits.',
-            'whatsapp_number.regex' => 'WhatsApp number must start with 6, 7, 8, or 9 and be exactly 10 digits.',
             'guardian_mobile.regex' => 'Guardian mobile number must start with 6, 7, 8, or 9 and be exactly 10 digits.',
-            'aadhaar_number.regex' => 'Aadhaar card number must be exactly 12 numeric digits.',
         ]);
     }
 }

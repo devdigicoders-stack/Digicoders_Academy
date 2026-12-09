@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="VJgFd1sV7ctRhpkFdKwCQBAATOL5E4d2M7r5vDY4oKw" />
-    <title>Admissions 2026 | DigiCoders Academy Lucknow</title>
+    <title>Admissions 2027 | DigiCoders Academy Lucknow</title>
     <meta name="description"
         content="Apply for 6-Month & 1-Year Diploma courses at DigiCoders Academy Lucknow. Check admission procedure, eligibility, fee structure, batch timings & scholarships.">
     <link rel="canonical" href="{{ url()->current() }}">
@@ -16,7 +16,7 @@
     <!-- Open Graph / WhatsApp / Facebook Link Sharing Tags -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="Admissions 2026 | DigiCoders Academy Lucknow">
+    <meta property="og:title" content="Admissions 2027 | DigiCoders Academy Lucknow">
     <meta property="og:description"
         content="Apply for 6-Month & 1-Year Diploma courses at DigiCoders Academy Lucknow. Check admission procedure, eligibility, fee structure, batch timings & scholarships.">
     <meta property="og:image" content="{{ asset('images/logo.png') }}">
@@ -30,7 +30,7 @@
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="{{ url()->current() }}">
-    <meta name="twitter:title" content="Admissions 2026 | DigiCoders Academy Lucknow">
+    <meta name="twitter:title" content="Admissions 2027 | DigiCoders Academy Lucknow">
     <meta name="twitter:description"
         content="Apply for 6-Month & 1-Year Diploma courses at DigiCoders Academy Lucknow. Check admission procedure, eligibility, fee structure & scholarships.">
     <meta name="twitter:image" content="{{ asset('images/logo.png') }}">
@@ -86,14 +86,14 @@
                     <nav class="flex items-center justify-center gap-2 text-xs font-semibold text-[#555555]">
                         <a href="{{ route('home') }}" class="hover:text-[#F58220] transition-colors">Home</a>
                         <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-                        <span class="text-[#00A651] font-bold">Admissions 2026</span>
+                        <span class="text-[#00A651] font-bold">Admissions 2027</span>
                     </nav>
 
                     <!-- Admissions Open Badge -->
                     <div
                         class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00A651]/10 border border-[#00A651]/20 text-[#00A651] text-xs font-extrabold tracking-wide">
                         <span class="w-2 h-2 rounded-full bg-[#00A651] animate-pulse"></span>
-                        <span>Admissions Open For 2026-2027 Batches</span>
+                        <span>Admissions Open For 2027 Batches</span>
                     </div>
 
                     <!-- Main Heading -->
@@ -105,7 +105,7 @@
 
                     <!-- Description -->
                     <p class="text-sm sm:text-base text-[#555555] font-medium leading-relaxed max-w-2xl mx-auto">
-                        Take the first step towards a successful software career with practical 6-Month and 1-Year IT diploma programmes, expert trainers, and 100% placement support.
+                        Take the first step towards a successful IT &amp; digital career with practical 3-Month, 6-Month, and 1-Year computer diploma programmes and expert trainers.
                     </p>
 
                     <!-- Action Buttons -->
@@ -115,12 +115,6 @@
                             <span>Apply For Admission</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-
-                        <button onclick="openModal('brochureModal')"
-                            class="bg-white hover:bg-slate-50 text-[#111111] border border-slate-300 px-6 py-3.5 rounded-[6px] text-xs sm:text-sm font-extrabold transition-all shadow-2xs flex items-center gap-2 cursor-pointer">
-                            <i data-lucide="download" class="w-4 h-4 text-[#F58220]"></i>
-                            <span>Download Prospectus</span>
-                        </button>
                     </div>
 
                 </div>
@@ -193,25 +187,6 @@
                                 </div>
 
                                 <!-- WhatsApp Number -->
-                                <div class="space-y-1.5">
-                                    <div class="flex items-center justify-between">
-                                        <label class="text-xs font-extrabold text-[#111111]">WhatsApp Number <span
-                                                class="text-red-500">*</span></label>
-                                        <label
-                                            class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-bold text-[#00A651] select-none hover:underline">
-                                            <input type="checkbox" id="sameAsMobile" onchange="syncWhatsAppNumber()"
-                                                class="w-3.5 h-3.5 accent-[#00A651] rounded cursor-pointer">
-                                            <span>Same as Mobile</span>
-                                        </label>
-                                    </div>
-                                    <input type="tel" id="studentWhatsApp" name="whatsapp_number"
-                                        value="{{ old('whatsapp_number') }}" required pattern="[6-9][0-9]{9}"
-                                        maxlength="10" minlength="10" placeholder="10-digit WhatsApp (starts with 6-9)"
-                                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10); if(this.value.length > 0 && !['6','7','8','9'].includes(this.value[0])) { this.value = ''; }"
-                                        title="WhatsApp number must start with 6, 7, 8, or 9 and be exactly 10 digits"
-                                        class="w-full px-4 py-3 rounded-[6px] bg-[#FAFAFA] border border-slate-200 text-xs sm:text-sm text-[#111111] focus:bg-white focus:border-[#00A651] focus:ring-1 focus:ring-[#00A651] outline-none transition-all">
-                                </div>
-
                                 <!-- Email Address -->
                                 <div class="space-y-1.5">
                                     <label class="text-xs font-extrabold text-[#111111]">Email Address</label>
@@ -259,18 +234,6 @@
                                             Gorakhpur Campus</option>
                                     </select>
                                 </div>
-
-                                <!-- Aadhaar Card Number -->
-                                <div class="space-y-1.5">
-                                    <label class="text-xs font-extrabold text-[#111111]">Aadhaar Card Number <span
-                                            class="text-red-500">*</span></label>
-                                    <input type="text" name="aadhaar_number" value="{{ old('aadhaar_number') }}"
-                                        pattern="[0-9]{12}" maxlength="12" minlength="12" required
-                                        placeholder="Enter 12-digit Aadhaar number"
-                                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12);"
-                                        title="Aadhaar card number must be exactly 12 numeric digits"
-                                        class="w-full px-4 py-3 rounded-[6px] bg-[#FAFAFA] border border-slate-200 text-xs sm:text-sm text-[#111111] focus:bg-white focus:border-[#00A651] focus:ring-1 focus:ring-[#00A651] outline-none transition-all">
-                                </div>
                             </div>
 
                             <!-- Address -->
@@ -308,16 +271,6 @@
                                     </select>
                                 </div>
 
-                                <!-- College / School Name -->
-                                <div class="space-y-1.5">
-                                    <label class="text-xs font-extrabold text-[#111111]">College / School Name <span
-                                            class="text-red-500">*</span></label>
-                                    <input type="text" name="school_college_name"
-                                        value="{{ old('school_college_name') }}" required
-                                        placeholder="Enter college or school name"
-                                        class="w-full px-4 py-3 rounded-[6px] bg-[#FAFAFA] border border-slate-200 text-xs sm:text-sm text-[#111111] focus:bg-white focus:border-[#00A651] focus:ring-1 focus:ring-[#00A651] outline-none transition-all">
-                                </div>
-
                                 <!-- Selected Course -->
                                 <div class="space-y-1.5">
                                     <label class="text-xs font-extrabold text-[#111111]">Selected Course <span
@@ -325,6 +278,7 @@
                                     <select name="course_name" required
                                         class="w-full px-4 py-3 rounded-[6px] bg-[#FAFAFA] border border-slate-200 text-xs sm:text-sm text-[#111111] focus:bg-white focus:border-[#00A651] focus:ring-1 focus:ring-[#00A651] outline-none transition-all">
                                         <option value="" disabled selected>Choose a Program</option>
+                                        <option value="CCC – Course on Computer Concepts (3 Months)" {{ old('course_name') == 'CCC – Course on Computer Concepts (3 Months)' ? 'selected' : '' }}>CCC (3 Months)</option>
                                         <option value="DCA – Diploma in Computer Applications (6 Months)" {{ old('course_name') == 'DCA – Diploma in Computer Applications (6 Months)' ? 'selected' : '' }}>DCA (6 Months)</option>
                                         <option value="ADCA – Advanced Computer Diploma (1 Year)" {{ old('course_name') == 'ADCA – Advanced Computer Diploma (1 Year)' ? 'selected' : '' }}>ADCA (1 Year)</option>
                                         <option value="ADWD – Full Stack Web Development (1 Year)" {{ old('course_name') == 'ADWD – Full Stack Web Development (1 Year)' ? 'selected' : '' }}>ADWD Web Dev (1 Year)</option>
@@ -365,29 +319,6 @@
                                         oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10); if(this.value.length > 0 && !['6','7','8','9'].includes(this.value[0])) { this.value = ''; }"
                                         title="Guardian mobile number must start with 6, 7, 8, or 9 and be exactly 10 digits"
                                         class="w-full px-4 py-3 rounded-[6px] bg-[#FAFAFA] border border-slate-200 text-xs sm:text-sm text-[#111111] focus:bg-white focus:border-[#00A651] focus:ring-1 focus:ring-[#00A651] outline-none transition-all">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- SECTION 4: Student Photo -->
-                        <div class="space-y-4 pt-2">
-                            <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
-                                <i data-lucide="camera" class="w-5 h-5 text-purple-600"></i>
-                                <h3 class="text-base font-extrabold font-heading text-[#111111]">4. Student Photograph
-                                </h3>
-                            </div>
-
-                            <div class="max-w-md">
-                                <!-- Student Photo (Optional) -->
-                                <div class="space-y-1.5 p-3.5 rounded-[6px] bg-[#FAFAFA] border border-slate-200">
-                                    <label
-                                        class="text-xs font-extrabold text-[#111111] flex items-center justify-between">
-                                        <span>Upload Student Photo</span>
-                                        <span class="text-[10px] text-slate-400 font-normal">(Optional)</span>
-                                    </label>
-                                    <input type="file" name="student_photo" accept="image/*"
-                                        class="w-full text-xs text-[#555555] file:mr-3 file:py-1.5 file:px-3 file:rounded-[4px] file:border-0 file:text-xs file:font-bold file:bg-[#00A651]/10 file:text-[#00A651] hover:file:bg-[#00A651]/20 cursor-pointer">
-                                    <p class="text-[10px] text-slate-400">Passport size photo (JPG/PNG)</p>
                                 </div>
                             </div>
                         </div>
@@ -699,7 +630,7 @@
                     <div class="relative z-10 max-w-2xl mx-auto space-y-4">
                         <span
                             class="px-3 py-1 rounded-full bg-emerald-50 border border-[#00A651]/20 text-[#00A651] text-xs font-extrabold uppercase tracking-wider">
-                            Admissions Open 2026
+                            Admissions Open 2027
                         </span>
 
                         <h2

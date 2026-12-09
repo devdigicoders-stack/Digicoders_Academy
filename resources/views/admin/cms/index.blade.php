@@ -57,7 +57,7 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
                 <div>
                     <label style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px;">Hero Badge Tagline</label>
-                    <input type="text" name="home_hero_badge" class="dc-search-input" style="width: 100%;" value="{{ $settings['home_hero_badge'] ?? 'Admissions Open 2026' }}" required>
+                    <input type="text" name="home_hero_badge" class="dc-search-input" style="width: 100%;" value="{{ $settings['home_hero_badge'] ?? 'Admissions Open 2027' }}" required>
                 </div>
                 <div>
                     <label style="display: block; font-weight: 600; font-size: 13px; margin-bottom: 6px;">Primary Contact Phone</label>

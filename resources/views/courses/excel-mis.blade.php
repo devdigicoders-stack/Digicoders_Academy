@@ -108,11 +108,11 @@
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
 
-                            <button onclick="openModal('brochureModal')"
+                            <a href="{{ route('contact') }}"
                                 class="bg-white hover:bg-slate-50 text-[#111111] border border-slate-300/90 px-6 py-3.5 rounded-[6px] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-sm">
-                                <i data-lucide="download" class="w-4 h-4 text-[#555555]"></i>
-                                <span>Download Syllabus</span>
-                            </button>
+                                <i data-lucide="headset" class="w-4 h-4 text-[#F58220]"></i>
+                                <span>Talk to Expert</span>
+                            </a>
                         </div>
 
                     </div>
@@ -627,6 +627,16 @@
         </section>
 
 
+
+        <!-- COURSE USES SECTION -->
+        @include('courses.partials.course-uses', [
+            'courseName' => 'Advanced Excel & MIS',
+            'usesSubtitle' => 'Discover where your Advanced Excel, Power Query, and MIS dashboard skills create real value.',
+            'govtUse' => 'Helpful in government statistical departments, audit offices, PSU data divisions, and administrative MIS reporting roles.',
+            'freelanceUse' => 'Build automated Excel sheets, sales trackers, financial models, and Power BI/MIS dashboards for global freelance clients.',
+            'corporateUse' => 'High-demand roles as MIS Executive, Data Analyst, Operations Analyst, and Finance Reporting Specialist in MNCs.',
+            'certificateUse' => 'Earn an ISO 9001:2015 certified & verifiable DigiCoders Academy certificate recognized by corporate employers and recruiters.',
+        ])
 
         <!-- 8️⃣ ADMISSION CTA BANNER (Enlarged Text & Image, 6px Rounded Buttons, Compact Height) -->
         <section id="admission-cta" class="py-10 sm:py-12 bg-white border-t border-slate-200/60 overflow-hidden">

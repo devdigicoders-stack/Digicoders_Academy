@@ -201,15 +201,13 @@
                                     @endif
                                 </div>
                             </div>
-                            @if(!empty($settings['office_lucknow_map_link']))
-                                <div class="pt-4">
-                                    <a href="{{ $settings['office_lucknow_map_link'] }}" target="_blank"
-                                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[6px] bg-[#00A651] hover:bg-[#008d44] text-white text-xs font-bold transition-all shadow-sm group-hover:shadow-md">
-                                        <i data-lucide="map-pin" class="w-4 h-4"></i>
-                                        <span>Get Directions / View Map</span>
-                                    </a>
-                                </div>
-                            @endif
+                            <div class="pt-4">
+                                <a href="{{ !empty($settings['office_lucknow_map_link']) ? $settings['office_lucknow_map_link'] : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+B-36+Sector+O+Aliganj+Lucknow+226021' }}" target="_blank" rel="noopener noreferrer"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[6px] bg-[#00A651] hover:bg-[#008d44] text-white text-xs font-bold transition-all shadow-sm group-hover:shadow-md">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    <span>Get Directions / View Map</span>
+                                </a>
+                            </div>
                         </div>
                     @endif
 
@@ -250,15 +248,13 @@
                                     @endif
                                 </div>
                             </div>
-                            @if(!empty($settings['office_gorakhpur_map_link']))
                             <div class="pt-4">
-                                    <a href="{{ $settings['office_gorakhpur_map_link'] }}" target="_blank"
+                                <a href="{{ !empty($settings['office_gorakhpur_map_link']) ? $settings['office_gorakhpur_map_link'] : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+Buddha+Institute+of+Technology+GIDA+Gorakhpur+273209' }}" target="_blank" rel="noopener noreferrer"
                                     class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[6px] bg-[#F58220] hover:bg-[#d96f14] text-white text-xs font-bold transition-all shadow-sm group-hover:shadow-md">
                                     <i data-lucide="map-pin" class="w-4 h-4"></i>
                                     <span>Get Directions / View Map</span>
                                 </a>
                             </div>
-                            @endif
                         </div>
                     @endif
 
@@ -299,16 +295,14 @@
                                     @endif
                                 </div>
                             </div>
-                            @if(!empty($settings['office_kanpur_map_link']))
-                                <div class="pt-4">
-                                    <a href="{{ $settings['office_kanpur_map_link'] }}" target="_blank"
-                                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[6px] bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold transition-all shadow-sm group-hover:shadow-md"
-                                        style="background-color: #0ea5e9; color: #ffffff;">
-                                        <i data-lucide="map-pin" class="w-4 h-4"></i>
-                                        <span>Get Directions / View Map</span>
-                                    </a>
-                                </div>
-                            @endif
+                            <div class="pt-4">
+                                <a href="{{ !empty($settings['office_kanpur_map_link']) ? $settings['office_kanpur_map_link'] : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+340+S-Block+Yashoda+Nagar+Kanpur+208011' }}" target="_blank" rel="noopener noreferrer"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[6px] bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-xs font-bold transition-all shadow-sm group-hover:shadow-md"
+                                    style="background-color: #0ea5e9; color: #ffffff;">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    <span>Get Directions / View Map</span>
+                                </a>
+                            </div>
                         </div>
                     @endif
 
@@ -497,33 +491,8 @@
                         </script>
                     </div>
 
-                    <!-- Right: Google Map & Campus Location Info (5 cols) -->
+                    <!-- Right: Campus Location Info (5 cols) -->
                     <div class="lg:col-span-5 space-y-6">
-
-                        <!-- Dynamic Google Map Embed -->
-                        <div
-                            class="w-full h-64 sm:h-72 rounded-[6px] bg-white border border-slate-200/90 shadow-md overflow-hidden relative">
-                            @if(!empty($settings['site_map_iframe']))
-                                @if(str_contains($settings['site_map_iframe'], '<iframe'))
-                                    <div class="w-full h-full [&_iframe]:w-full [&_iframe]:h-full [&_iframe]:border-0">
-                                        {!! $settings['site_map_iframe'] !!}
-                                    </div>
-                                @else
-                                    <iframe src="{{ $settings['site_map_iframe'] }}" width="100%" height="100%"
-                                        style="border:0;" allowfullscreen="" loading="lazy"
-                                        referrerpolicy="no-referrer-when-downgrade"></iframe>
-                                @endif
-                            @elseif(!empty($settings['office_lucknow_map_link']))
-                                <iframe src="{{ $settings['office_lucknow_map_link'] }}" width="100%" height="100%"
-                                    style="border:0;" allowfullscreen="" loading="lazy"
-                                    referrerpolicy="no-referrer-when-downgrade"></iframe>
-                            @else
-                                <div
-                                    class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-semibold p-4 text-center bg-slate-100">
-                                    <span>Map Location Not Configured</span>
-                                </div>
-                            @endif
-                        </div>
 
                         <!-- Dynamic Contact & Location Details -->
                         <div class="p-6 rounded-[6px] bg-[#FAFAFA] border border-slate-200/90 space-y-4 text-xs">

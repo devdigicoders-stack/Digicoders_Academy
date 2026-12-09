@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
         // 2. All 6 CMS Pages Dynamic Settings Seed
         $cmsSettings = [
             // Home Page
-            'home_hero_badge' => 'Admissions Open 2026',
+            'home_hero_badge' => 'Admissions Open 2027',
             'home_hero_title' => 'Build Skills That Build Careers.',
             'home_hero_subtitle' => 'Join DigiCoders Academy for industry-focused diploma programmes with practical learning, experienced trainers and recognised certification.',
             'home_stat_students' => '10,000+',
@@ -48,15 +48,15 @@ class DatabaseSeeder extends Seeder
 
             // About Us Page
             'about_hero_title' => "Lucknow's Premier IT Training Institute",
-            'about_hero_subtitle' => 'Pioneering practical software engineering education, live project exposure, and 100% placement support.',
-            'about_vision' => 'To bridge the gap between academic education and industry software engineering demands.',
-            'about_mission' => 'Empower students from all backgrounds with real-world coding skills, production projects, and direct job opportunities.',
-            'about_gopal_bio' => 'Director & Founder with 10+ years of IT software development & mentoring experience.',
-            'about_himanshu_bio' => 'Co-Founder & Lead Tech Architect driving student placement and technology innovations.',
+            'about_hero_subtitle' => 'Pioneering practical computer, web design, Excel &amp; digital marketing education with live project exposure.',
+            'about_vision' => 'To bridge the gap between academic education and practical IT &amp; digital industry demands.',
+            'about_mission' => 'Empower students from all backgrounds with real-world computer, web, and digital skills.',
+            'about_gopal_bio' => 'Director & Founder with 8+ years of company & IT training mentoring experience.',
+            'about_himanshu_bio' => 'Co-Founder & Lead Tech Architect driving student skill-building and digital innovations.',
             'about_founded_year' => '2019',
 
             // Admissions Page
-            'admissions_hero_title' => 'Begin Your Software Career Journey Today',
+            'admissions_hero_title' => 'Begin Your IT & Digital Career Journey Today',
             'admissions_hero_subtitle' => 'Simple 3-step admission process with scholarship options and zero-cost EMI fee facilities.',
             'admissions_next_batch' => '15th August 2026',
             'admissions_guidelines' => 'Open for B.Tech, BCA, MCA, Diploma, B.Sc, B.Com, and 12th pass students.',
@@ -83,6 +83,24 @@ class DatabaseSeeder extends Seeder
             'student_life_hero_subtitle' => 'Experience high-tech AC labs, ultra-fast fiber internet, coding hackathons, and collaborative tech community.',
             'student_life_labs_info' => '100+ High-Performance i5/i7 Workstations with Dual Monitor Setup.',
             'student_life_hackathons_info' => 'Monthly Codeathons with Trophy Awards and Cash Prizes.',
+
+            // Topbar Configuration
+            'topbar_announcement' => 'Admission for 2027',
+            'topbar_announcement_link' => '',
+            'topbar_show_lucknow' => '1',
+            'topbar_lucknow_label' => 'Lucknow',
+            'topbar_show_kanpur' => '1',
+            'topbar_kanpur_label' => 'Kanpur',
+            'topbar_show_gorakhpur' => '1',
+            'topbar_gorakhpur_label' => 'Gorakhpur',
+            'topbar_show_online' => '1',
+            'topbar_online_label' => 'Online',
+            'topbar_online_link' => '',
+
+            // Campus Google Map Links
+            'office_lucknow_map_link' => 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+B-36+Sector+O+Aliganj+Lucknow+226021',
+            'office_kanpur_map_link' => 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+340+S-Block+Yashoda+Nagar+Kanpur+208011',
+            'office_gorakhpur_map_link' => 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+Buddha+Institute+of+Technology+GIDA+Gorakhpur+273209',
         ];
 
         foreach ($cmsSettings as $key => $value) {
@@ -91,6 +109,18 @@ class DatabaseSeeder extends Seeder
 
         // 3. Exact Website Courses Seed
         $courses = [
+            [
+                'title' => 'CCC (Course on Computer Concepts)',
+                'slug' => 'ccc',
+                'code' => 'CCC-3M',
+                'category' => '3 Month Certificate',
+                'duration' => '3 Months',
+                'fee' => 4500,
+                'badge' => 'Govt. Exam Ready',
+                'students_count' => 110,
+                'rating' => 4.9,
+                'is_featured' => true,
+            ],
             [
                 'title' => 'DCA (Diploma in Computer Applications)',
                 'slug' => 'dca',
@@ -201,19 +231,7 @@ class DatabaseSeeder extends Seeder
             BlogTag::updateOrCreate(['slug' => $tag['slug']], $tag);
         }
 
-        // 4. Blogs Seed
-        $blogs = [
-            ['title' => 'Web Development Roadmap 2026: From Zero to Full Stack Pro', 'slug' => 'web-development-roadmap-2026', 'category' => 'Web Development', 'summary' => 'Comprehensive guide to mastering HTML, CSS, JavaScript, Laravel 12, and React in 2026.', 'views_count' => 1420, 'comments_count' => 18, 'status' => 'published'],
-            ['title' => 'How AI is Transforming Software Engineering in 2026', 'slug' => 'ai-transforming-software-engineering', 'category' => 'Artificial Intelligence', 'summary' => 'Explore how AI pair programmers are increasing productivity for full stack developers.', 'views_count' => 980, 'comments_count' => 12, 'status' => 'published'],
-            ['title' => 'Flutter vs React Native: Which Mobile Framework to Choose?', 'slug' => 'flutter-vs-react-native-2026', 'category' => 'Mobile App Dev', 'summary' => 'In-depth comparison of cross-platform mobile development performance in 2026.', 'views_count' => 2140, 'comments_count' => 34, 'status' => 'published'],
-        ];
-
-        foreach ($blogs as $b) {
-            $blogObj = Blog::updateOrCreate(['slug' => $b['slug']], $b);
-            // Attach default tags
-            $tagIds = BlogTag::pluck('id')->take(3)->toArray();
-            $blogObj->tags()->sync($tagIds);
-        }
+        // 4. Blogs Seed (Dummy blogs removed)
 
         // 5. Enquiries Seed
         $enquiries = [
@@ -260,7 +278,7 @@ class DatabaseSeeder extends Seeder
                 'role' => 'UI/UX Designer',
                 'course_name' => 'Web Designing UI/UX',
                 'rating' => 4.9,
-                'review' => 'Best institute in Lucknow for practical software engineering training and 100% placement support.',
+                'review' => 'Best institute in Lucknow for practical computer, web & digital marketing training.',
                 'avatar' => 'images/gopal-singh-director1.jpg',
                 'is_placed' => true,
                 'is_featured' => true,
@@ -329,7 +347,7 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Industrial Visit to TCS Lucknow IT Park',
                 'album' => 'Industrial Visits',
-                'description' => 'Students visited Tata Consultancy Services campus to learn about corporate software engineering & Agile pipelines.',
+                'description' => 'Students visited Tata Consultancy Services campus to learn about corporate IT operations & Agile workflows.',
                 'alt_text' => 'DigiCoders Academy students industrial visit to TCS Lucknow',
                 'image_path' => 'images/himanshu-kashyap-co-founder.png',
                 'status' => true,
@@ -344,11 +362,10 @@ class DatabaseSeeder extends Seeder
         $faqs = [
             [
                 'question' => 'What are the eligibility criteria for joining diploma courses at DigiCoders Academy?',
-                'answer' => 'Students from 10th pass, 12th pass, B.Tech, BCA, MCA, BA, B.Com, B.Sc or diploma backgrounds can join our software engineering programs.',
+                'answer' => 'Students from 10th pass, 12th pass, B.Tech, BCA, MCA, BA, B.Com, B.Sc or diploma backgrounds can join our computer & IT diploma programs.',
                 'category' => 'Admissions',
                 'page_slug' => 'all',
                 'sort_order' => 1,
-                'is_featured' => true,
                 'status' => true,
             ],
             [
@@ -357,7 +374,6 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Placements',
                 'page_slug' => 'all',
                 'sort_order' => 2,
-                'is_featured' => true,
                 'status' => true,
             ],
             [
@@ -366,7 +382,6 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Fees & Installments',
                 'page_slug' => 'all',
                 'sort_order' => 3,
-                'is_featured' => true,
                 'status' => true,
             ],
             [
@@ -375,7 +390,6 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Courses & Syllabus',
                 'page_slug' => 'faq',
                 'sort_order' => 4,
-                'is_featured' => false,
                 'status' => true,
             ],
             [
@@ -384,7 +398,6 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Certificates',
                 'page_slug' => 'faq',
                 'sort_order' => 5,
-                'is_featured' => false,
                 'status' => true,
             ],
             [
@@ -393,7 +406,6 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Courses & Syllabus',
                 'page_slug' => 'faq',
                 'sort_order' => 6,
-                'is_featured' => false,
                 'status' => true,
             ],
         ];

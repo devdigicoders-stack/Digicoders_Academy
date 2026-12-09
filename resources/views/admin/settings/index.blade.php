@@ -152,6 +152,34 @@
                             <textarea name="site_map_iframe"
                                 style="width: 100%; height: 80px; padding: 10px; border: 1px solid var(--dc-border); border-radius: var(--radius-std); font-family: var(--font-body); outline: none;">{{ $settings['site_map_iframe'] ?? 'https://maps.google.com/?q=DigiCoders+Technologies' }}</textarea>
                         </div>
+
+                        <!-- Topbar Announcement Config -->
+                        <div
+                            style="background: rgba(245, 130, 32, 0.04); border: 1px solid rgba(245, 130, 32, 0.22); border-radius: 12px; padding: 18px; margin-top: 20px;">
+                            <h3
+                                style="font-size: 14px; font-weight: 700; color: var(--dc-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-bullhorn" style="color: #F58220;"></i>
+                                Website Topbar Announcement
+                            </h3>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Topbar Left Text</label>
+                                    <input type="text" name="topbar_announcement" class="dc-search-input" style="width: 100%;"
+                                        value="{{ array_key_exists('topbar_announcement', $settings) ? $settings['topbar_announcement'] : 'Admission for 2027' }}"
+                                        placeholder="Admission for 2027">
+                                </div>
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Announcement Link URL (Optional)</label>
+                                    <input type="text" name="topbar_announcement_link" class="dc-search-input" style="width: 100%;"
+                                        value="{{ $settings['topbar_announcement_link'] ?? '' }}"
+                                        placeholder="/admissions (default: Admissions page)">
+                                </div>
+                            </div>
+                            <p style="font-size: 12px; color: var(--dc-dark-muted); margin-top: 10px; margin-bottom: 0;">
+                                Leave text empty to hide the announcement. Manage Lucknow, Kanpur, Gorakhpur &amp; Online topbar options under the <strong>Office Locations</strong> tab.
+                            </p>
+                        </div>
                     </div>
 
                     <!-- TAB 2: Branding & Logo -->
@@ -371,16 +399,31 @@
                                         (URL)</label>
                                     <input type="url" name="office_lucknow_map_link" class="dc-search-input"
                                         style="width: 100%;"
-                                        value="{{ $settings['office_lucknow_map_link'] ?? 'https://maps.google.com/?q=DigiCoders+Technologies+Lucknow' }}"
-                                        placeholder="https://maps.google.com/...">
+                                        value="{{ $settings['office_lucknow_map_link'] ?? 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+B-36+Sector+O+Aliganj+Lucknow+226021' }}"
+                                        placeholder="https://www.google.com/maps/...">
                                 </div>
                             </div>
 
-                            <div>
+                            <div style="margin-bottom: 16px;">
                                 <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Full Office
                                     Address</label>
                                 <textarea name="office_lucknow_address"
                                     style="width: 100%; height: 60px; padding: 10px; border: 1px solid var(--dc-border); border-radius: var(--radius-std); font-family: var(--font-body); outline: none;">{{ $settings['office_lucknow_address'] ?? '2nd Floor, DigiCoders Building, Near Polytechnic Crossing, Indiranagar, Lucknow, UP 226016' }}</textarea>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Show in Website Topbar</label>
+                                    <select name="topbar_show_lucknow" class="dc-search-input" style="width: 100%;">
+                                        <option value="1" {{ ($settings['topbar_show_lucknow'] ?? '1') == '1' ? 'selected' : '' }}>Show in Topbar</option>
+                                        <option value="0" {{ ($settings['topbar_show_lucknow'] ?? '1') == '0' ? 'selected' : '' }}>Hide from Topbar</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Topbar Short Label</label>
+                                    <input type="text" name="topbar_lucknow_label" class="dc-search-input" style="width: 100%;"
+                                        value="{{ $settings['topbar_lucknow_label'] ?? 'Lucknow' }}" placeholder="Lucknow">
+                                </div>
                             </div>
                         </div>
 
@@ -423,16 +466,31 @@
                                         (URL)</label>
                                     <input type="url" name="office_gorakhpur_map_link" class="dc-search-input"
                                         style="width: 100%;"
-                                        value="{{ $settings['office_gorakhpur_map_link'] ?? 'https://maps.google.com/?q=DigiCoders+Technologies+Gorakhpur' }}"
-                                        placeholder="https://maps.google.com/...">
+                                        value="{{ $settings['office_gorakhpur_map_link'] ?? 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+Buddha+Institute+of+Technology+GIDA+Gorakhpur+273209' }}"
+                                        placeholder="https://www.google.com/maps/...">
                                 </div>
                             </div>
 
-                            <div>
+                            <div style="margin-bottom: 16px;">
                                 <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Full Office
                                     Address</label>
                                 <textarea name="office_gorakhpur_address"
                                     style="width: 100%; height: 60px; padding: 10px; border: 1px solid var(--dc-border); border-radius: var(--radius-std); font-family: var(--font-body); outline: none;">{{ $settings['office_gorakhpur_address'] ?? 'DigiCoders Technologies, Near University Chauraha, Civil Lines, Gorakhpur, UP 273001' }}</textarea>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Show in Website Topbar</label>
+                                    <select name="topbar_show_gorakhpur" class="dc-search-input" style="width: 100%;">
+                                        <option value="1" {{ ($settings['topbar_show_gorakhpur'] ?? '1') == '1' ? 'selected' : '' }}>Show in Topbar</option>
+                                        <option value="0" {{ ($settings['topbar_show_gorakhpur'] ?? '1') == '0' ? 'selected' : '' }}>Hide from Topbar</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Topbar Short Label</label>
+                                    <input type="text" name="topbar_gorakhpur_label" class="dc-search-input" style="width: 100%;"
+                                        value="{{ $settings['topbar_gorakhpur_label'] ?? 'Gorakhpur' }}" placeholder="Gorakhpur">
+                                </div>
                             </div>
                         </div>
 
@@ -475,16 +533,62 @@
                                         (URL)</label>
                                     <input type="url" name="office_kanpur_map_link" class="dc-search-input"
                                         style="width: 100%;"
-                                        value="{{ $settings['office_kanpur_map_link'] ?? 'https://maps.google.com/?q=DigiCoders+Technologies+Kanpur' }}"
-                                        placeholder="https://maps.google.com/...">
+                                        value="{{ $settings['office_kanpur_map_link'] ?? 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+340+S-Block+Yashoda+Nagar+Kanpur+208011' }}"
+                                        placeholder="https://www.google.com/maps/...">
                                 </div>
                             </div>
 
-                            <div>
+                            <div style="margin-bottom: 16px;">
                                 <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Full Office
                                     Address</label>
                                 <textarea name="office_kanpur_address"
                                     style="width: 100%; height: 60px; padding: 10px; border: 1px solid var(--dc-border); border-radius: var(--radius-std); font-family: var(--font-body); outline: none;">{{ $settings['office_kanpur_address'] ?? 'DigiCoders Technologies, Kakadeo, Kanpur, UP 208025' }}</textarea>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Show in Website Topbar</label>
+                                    <select name="topbar_show_kanpur" class="dc-search-input" style="width: 100%;">
+                                        <option value="1" {{ ($settings['topbar_show_kanpur'] ?? '1') == '1' ? 'selected' : '' }}>Show in Topbar</option>
+                                        <option value="0" {{ ($settings['topbar_show_kanpur'] ?? '1') == '0' ? 'selected' : '' }}>Hide from Topbar</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Topbar Short Label</label>
+                                    <input type="text" name="topbar_kanpur_label" class="dc-search-input" style="width: 100%;"
+                                        value="{{ $settings['topbar_kanpur_label'] ?? 'Kanpur' }}" placeholder="Kanpur">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Online Classes / Mode -->
+                        <div
+                            style="background: rgba(99, 102, 241, 0.04); border: 1px solid rgba(99, 102, 241, 0.22); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+                            <h3
+                                style="font-size: 15px; font-weight: 700; color: var(--dc-dark); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-globe" style="color: #6366f1;"></i>
+                                Online Mode (Live Classes)
+                            </h3>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Show in Website Topbar</label>
+                                    <select name="topbar_show_online" class="dc-search-input" style="width: 100%;">
+                                        <option value="1" {{ ($settings['topbar_show_online'] ?? '1') == '1' ? 'selected' : '' }}>Show in Topbar</option>
+                                        <option value="0" {{ ($settings['topbar_show_online'] ?? '1') == '0' ? 'selected' : '' }}>Hide from Topbar</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Topbar Short Label</label>
+                                    <input type="text" name="topbar_online_label" class="dc-search-input" style="width: 100%;"
+                                        value="{{ $settings['topbar_online_label'] ?? 'Online' }}" placeholder="Online">
+                                </div>
+                                <div>
+                                    <label class="dc-menu-label" style="padding: 0; margin-bottom: 6px;">Online Link URL (Optional)</label>
+                                    <input type="text" name="topbar_online_link" class="dc-search-input" style="width: 100%;"
+                                        value="{{ $settings['topbar_online_link'] ?? '' }}"
+                                        placeholder="/admissions (default: Admissions page)">
+                                </div>
                             </div>
                         </div>
                     </div>

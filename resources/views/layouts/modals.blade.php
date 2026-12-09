@@ -49,7 +49,7 @@
             <i data-lucide="x" class="w-4 h-4 text-[#18181B]"></i>
         </button>
 
-        <h3 class="text-xl font-bold font-heading text-[#18181B]">Apply For Admission 2026</h3>
+        <h3 class="text-xl font-bold font-heading text-[#18181B]">Apply For Admission 2027</h3>
         <p class="text-xs text-[#64748B] mb-4">Start your career journey with DigiCoders Academy.</p>
 
         <form onsubmit="handleModalSubmit(event, 'applyModal', '{{ route('contact.submit') }}', 'Apply Request')" class="space-y-3">
@@ -78,48 +78,6 @@
             </div>
             <button type="submit" class="w-full btn-orange py-3 rounded-[6px] text-xs font-bold shadow-md cursor-pointer mt-2">
                 Submit Application
-            </button>
-        </form>
-    </div>
-</div>
-
-<!-- Download Brochure Modal -->
-<div id="brochureModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-    <div class="ref-card w-full max-w-md p-6 rounded-[6px] bg-white relative shadow-2xl">
-        <button onclick="closeModal('brochureModal')" class="absolute top-4 right-4 p-1 rounded-full hover:bg-slate-100 cursor-pointer">
-            <i data-lucide="x" class="w-4 h-4 text-[#18181B]"></i>
-        </button>
-
-        <h3 class="text-xl font-bold font-heading text-[#18181B]">Download Official Prospectus</h3>
-        <p class="text-xs text-[#64748B] mb-4">Get fee details & syllabus sent directly to your phone.</p>
-
-        <form onsubmit="handleBrochureDownload(event)" class="space-y-3">
-            @csrf
-            <div>
-                <label class="block text-xs font-bold text-[#18181B] mb-1">Your Name *</label>
-                <input type="text" name="name" required placeholder="Enter full name" class="w-full px-3.5 py-2.5 rounded-[6px] border border-slate-200 text-xs">
-            </div>
-            <div>
-                <label class="block text-xs font-bold text-[#18181B] mb-1">WhatsApp Mobile Number *</label>
-                <input type="tel" name="phone" required pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" placeholder="10 digit WhatsApp number"
-                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);"
-                    class="w-full px-3.5 py-2.5 rounded-[6px] border border-slate-200 text-xs">
-            </div>
-            <div>
-                <label class="block text-xs font-bold text-[#18181B] mb-1">Select Course (Optional)</label>
-                <select name="course" class="w-full px-3.5 py-2.5 rounded-[6px] border border-slate-200 text-xs text-[#18181B]">
-                    <option value="All Courses / General Prospectus">All Courses / General Prospectus</option>
-                    <option value="DCA – Diploma in Computer Applications">DCA (6 Months)</option>
-                    <option value="ADCA – Advanced Computer Diploma">ADCA (1 Year)</option>
-                    <option value="Web Designing UI/UX">Web Designing (6 Months)</option>
-                    <option value="ADWD – Full Stack Web Development">ADWD (1 Year)</option>
-                    <option value="ADDM – Digital Marketing Specialist">ADDM (1 Year)</option>
-                    <option value="Advanced Excel & MIS">Advanced Excel & MIS (6 Months)</option>
-                </select>
-            </div>
-            <button type="submit" class="w-full btn-green py-3 rounded-[6px] text-xs font-bold shadow-md cursor-pointer mt-2 flex items-center justify-center gap-2">
-                <i data-lucide="download" class="w-4 h-4"></i>
-                <span>Download PDF Prospectus</span>
             </button>
         </form>
     </div>
@@ -193,6 +151,16 @@
 <script>
     const searchData = [
         {
+            title: "CCC (Course on Computer Concepts)",
+            category: "3-Month Certificate",
+            desc: "Computer Fundamentals, LibreOffice Writer/Calc/Impress, Internet, e-Governance & Digital Finance",
+            url: "{{ route('courses.ccc') }}",
+            badge: "3 MONTHS",
+            icon: "monitor",
+            badgeBg: "bg-orange-100 text-[#F58220]",
+            keywords: ["ccc", "course on computer concepts", "3 months", "government job", "nielit", "libreoffice", "basic computer"]
+        },
+        {
             title: "DCA (Diploma in Computer Applications)",
             category: "6-Month Diploma",
             desc: "MS Office, Windows 11, Data Entry, Computer Fundamentals, Internet & Emailing",
@@ -253,7 +221,7 @@
             keywords: ["addm", "digital marketing", "seo", "google ads", "meta ads", "social media", "marketing", "diploma", "1 year"]
         },
         {
-            title: "Admissions 2026 & Enrollment",
+            title: "Admissions 2027 & Enrollment",
             category: "Admission",
             desc: "Apply online for new diploma batches, check fee structure, eligibility criteria & scholarships",
             url: "{{ route('admissions') }}",
@@ -422,73 +390,6 @@
             closeModal('searchModal');
         }
     });
-
-    async function handleBrochureDownload(e) {
-        e.preventDefault();
-        const form = e.target;
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : 'Download PDF Prospectus';
-        
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<svg class="animate-spin h-4 w-4 text-white inline-block mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span class="text-xs font-bold">Saving & Generating PDF...</span>';
-        }
-
-        const formData = new FormData(form);
-
-        try {
-            const response = await fetch("{{ route('brochure.store') }}", {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                    'Accept': 'application/json'
-                },
-                body: formData
-            });
-
-            const data = await response.json();
-
-            if (response.ok && data.success) {
-                closeModal('brochureModal');
-                
-                // Show toast notification
-                const toast = document.getElementById('toastNotification');
-                if (toast) {
-                    const toastTitle = document.getElementById('toastTitle');
-                    const toastDesc = document.getElementById('toastDesc');
-                    if (toastTitle) toastTitle.innerText = 'Request Saved!';
-                    if (toastDesc) toastDesc.innerText = 'PDF Prospectus Download Starting...';
-                    toast.classList.remove('hidden');
-                    setTimeout(() => { toast.classList.add('hidden'); }, 4000);
-                }
-
-                // Automatic PDF Download Trigger
-                const downloadUrl = data.pdf_url || '{{ asset("pdf/DigiCoders_2026_Placement_Brochure.pdf") }}';
-                const hiddenLink = document.createElement('a');
-                hiddenLink.href = downloadUrl;
-                hiddenLink.download = 'DigiCoders_Academy_Prospectus_2026.pdf';
-                hiddenLink.target = '_blank';
-                document.body.appendChild(hiddenLink);
-                hiddenLink.click();
-                document.body.removeChild(hiddenLink);
-
-                form.reset();
-            } else {
-                alert(data.message || 'Please verify your name and 10-digit WhatsApp number.');
-            }
-        } catch (error) {
-            console.error('Brochure submit error:', error);
-            // Fallback PDF download if network error
-            const downloadUrl = '{{ asset("pdf/DigiCoders_2026_Placement_Brochure.pdf") }}';
-            window.open(downloadUrl, '_blank');
-        } finally {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-                if (typeof lucide !== 'undefined') lucide.createIcons();
-            }
-        }
-    }
 
     async function handleModalSubmit(e, modalId, routeUrl, titleName) {
         e.preventDefault();

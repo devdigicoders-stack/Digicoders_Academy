@@ -106,7 +106,7 @@
                     <li><a href="{{ route('admissions') }}"
                             class="hover:text-[#F58220] flex items-center gap-1.5 transition-all hover:translate-x-1.5"><i
                                 data-lucide="chevron-right" class="w-3 h-3 text-[#F58220]"></i><span>Admissions
-                                2026</span></a></li>
+                                2027</span></a></li>
                     <!-- <li><a href="{{ route('placements') }}"
                             class="hover:text-[#F58220] flex items-center gap-1.5 transition-all hover:translate-x-1.5"><i
                                 data-lucide="chevron-right"
@@ -137,6 +137,10 @@
                     Popular Programs & Help
                 </h4>
                 <ul class="space-y-2 text-xs text-slate-400 font-medium">
+                    <li><a href="{{ route('courses.ccc') }}"
+                            class="hover:text-[#00A651] flex items-center gap-1.5 transition-all hover:translate-x-1.5"><i
+                                data-lucide="chevron-right" class="w-3 h-3 text-[#00A651]"></i><span>CCC Course (3
+                                Months)</span></a></li>
                     <li><a href="{{ route('courses.dca') }}"
                             class="hover:text-[#00A651] flex items-center gap-1.5 transition-all hover:translate-x-1.5"><i
                                 data-lucide="chevron-right" class="w-3 h-3 text-[#00A651]"></i><span>DCA Course (6
@@ -193,53 +197,42 @@
                     @endif
 
                     @if(!empty($settings['office_lucknow_address']) || !empty($settings['site_address']))
-                        @if(!empty($settings['office_lucknow_map_link']))
-                            <a href="{{ $settings['office_lucknow_map_link'] }}" target="_blank"
-                                class="flex items-start gap-2.5 p-2 rounded-[6px] bg-white/5 hover:bg-white/10 transition-colors border border-white/5 group">
-                                <i data-lucide="map-pin"
-                                    class="w-4 h-4 text-[#00A651] shrink-0 mt-0.5 group-hover:scale-110 transition-transform"></i>
-                                <span
-                                    class="leading-snug text-slate-300 group-hover:text-white">{{ $settings['office_lucknow_address'] ?? $settings['site_address'] }}</span>
-                            </a>
-                        @else
-                            <div class="flex items-start gap-2.5 p-2 rounded-[6px] bg-white/5 border border-white/5">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-[#00A651] shrink-0 mt-0.5"></i>
-                                <span
-                                    class="leading-snug text-slate-300">{{ $settings['office_lucknow_address'] ?? $settings['site_address'] }}</span>
-                            </div>
-                        @endif
+                        <a href="{{ !empty($settings['office_lucknow_map_link']) ? $settings['office_lucknow_map_link'] : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+B-36+Sector+O+Aliganj+Lucknow+226021' }}" target="_blank" rel="noopener noreferrer"
+                            class="flex items-start gap-2.5 p-2 rounded-[6px] bg-white/5 hover:bg-white/10 transition-colors border border-white/5 group">
+                            <i data-lucide="map-pin"
+                                class="w-4 h-4 text-[#00A651] shrink-0 mt-0.5 group-hover:scale-110 transition-transform"></i>
+                            <span
+                                class="leading-snug text-slate-300 group-hover:text-white">{{ $settings['office_lucknow_address'] ?? $settings['site_address'] }}</span>
+                        </a>
                     @endif
                 </div>
 
                 <!-- Campus Map Links -->
-                @if(!empty($settings['office_lucknow_map_link']) || !empty($settings['office_gorakhpur_map_link']) || !empty($settings['office_kanpur_map_link']))
-                    <div class="pt-2 border-t border-slate-800/80 space-y-1.5">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Our Campuses Map Links</p>
-                        <div class="flex flex-wrap gap-1.5 text-[11px]">
-                            @if(!empty($settings['office_lucknow_map_link']))
-                                <a href="{{ $settings['office_lucknow_map_link'] }}" target="_blank"
-                                    class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#00A651] text-slate-200 hover:text-white transition-colors flex items-center gap-1 font-semibold">
-                                    <i data-lucide="navigation" class="w-3 h-3 text-[#00A651]"></i>
-                                    <span>{{ $settings['office_lucknow_title'] ?? 'Lucknow' }}</span>
-                                </a>
-                            @endif
-                            @if(!empty($settings['office_gorakhpur_map_link']))
-                                <a href="{{ $settings['office_gorakhpur_map_link'] }}" target="_blank"
-                                class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#F58220] text-slate-200 hover:text-white transition-colors flex items-center gap-1 font-semibold">
-                                <i data-lucide="navigation" class="w-3 h-3 text-[#F58220]"></i>
-                                    <span>{{ $settings['office_gorakhpur_title'] ?? 'Gorakhpur' }}</span>
-                            </a>
-                            @endif
-                            @if(!empty($settings['office_kanpur_map_link']))
-                                <a href="{{ $settings['office_kanpur_map_link'] }}" target="_blank"
-                                    class="px-2.5 py-1 rounded bg-white/10 hover:bg-sky-600 text-slate-200 hover:text-white transition-colors flex items-center gap-1 font-semibold">
-                                    <i data-lucide="navigation" class="w-3 h-3 text-sky-400"></i>
-                                    <span>{{ $settings['office_kanpur_title'] ?? 'Kanpur' }}</span>
-                                </a>
-                            @endif
-                        </div>
+                @php
+                    $footerLucknowMap = !empty($settings['office_lucknow_map_link']) ? $settings['office_lucknow_map_link'] : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+B-36+Sector+O+Aliganj+Lucknow+226021';
+                    $footerGorakhpurMap = !empty($settings['office_gorakhpur_map_link']) ? $settings['office_gorakhpur_map_link'] : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+Buddha+Institute+of+Technology+GIDA+Gorakhpur+273209';
+                    $footerKanpurMap = !empty($settings['office_kanpur_map_link']) ? $settings['office_kanpur_map_link'] : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+340+S-Block+Yashoda+Nagar+Kanpur+208011';
+                @endphp
+                <div class="pt-2 border-t border-slate-800/80 space-y-1.5">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Our Campuses Map Links</p>
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <a href="{{ $footerLucknowMap }}" target="_blank" rel="noopener noreferrer"
+                            class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#00A651] text-slate-200 hover:text-white transition-colors flex items-center gap-1 font-semibold">
+                            <i data-lucide="navigation" class="w-3 h-3 text-[#00A651]"></i>
+                            <span>{{ $settings['office_lucknow_title'] ?? 'Lucknow' }}</span>
+                        </a>
+                        <a href="{{ $footerGorakhpurMap }}" target="_blank" rel="noopener noreferrer"
+                            class="px-2.5 py-1 rounded bg-white/10 hover:bg-[#F58220] text-slate-200 hover:text-white transition-colors flex items-center gap-1 font-semibold">
+                            <i data-lucide="navigation" class="w-3 h-3 text-[#F58220]"></i>
+                            <span>{{ $settings['office_gorakhpur_title'] ?? 'Gorakhpur' }}</span>
+                        </a>
+                        <a href="{{ $footerKanpurMap }}" target="_blank" rel="noopener noreferrer"
+                            class="px-2.5 py-1 rounded bg-white/10 hover:bg-sky-600 text-slate-200 hover:text-white transition-colors flex items-center gap-1 font-semibold">
+                            <i data-lucide="navigation" class="w-3 h-3 text-sky-400"></i>
+                            <span>{{ $settings['office_kanpur_title'] ?? 'Kanpur' }}</span>
+                        </a>
                     </div>
-                @endif
+                </div>
             </div>
 
         </div>
@@ -288,7 +281,7 @@
             }
         </style>
 
-        <!-- Corporate Certifications & Recognitions Badges Row -->
+            <!-- Corporate Certifications & Recognitions Badges Row -->
         <div class="mt-6 pb-8 border-b text-center" style="border-bottom-color: rgba(255, 255, 255, 0.08) !important;">
             <div>
                 <span class="text-white/50 font-bold block mb-4"
@@ -331,49 +324,6 @@
                                 class="trust-badge">
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- Clean Legal Registration Details Text (3 Columns x 2 Items Each) -->
-            <div class="mt-6 text-xs sm:text-sm text-slate-300 text-left max-w-[1350px] mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                    
-                    <!-- Column 1 (2 Items) -->
-                    <div class="space-y-3.5 pl-3.5 border-l-2 border-[#F58220]">
-                        <div>
-                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#F58220]">Legal Name</p>
-                            <p class="text-xs sm:text-sm font-bold text-white mt-0.5">DigiCoders Technologies Private Limited</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#00A651]">Company Type</p>
-                            <p class="text-xs sm:text-sm font-semibold text-slate-200 mt-0.5">Private Limited</p>
-                        </div>
-                    </div>
-
-                    <!-- Column 2 (2 Items) -->
-                    <div class="space-y-3.5 pl-3.5 border-l-2 border-[#00A651]">
-                        <div>
-                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#F58220]">Date of Incorporation</p>
-                            <p class="text-xs sm:text-sm font-semibold text-slate-200 mt-0.5">14-Feb-2019</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#00A651]">CIN (Corporate ID)</p>
-                            <p class="text-xs sm:text-sm font-mono font-bold text-white mt-0.5 tracking-wider">U72900UP2019PTC113696</p>
-                        </div>
-                    </div>
-
-                    <!-- Column 3 (2 Items) -->
-                    <div class="space-y-3.5 pl-3.5 border-l-2 border-[#F58220]">
-                        <div>
-                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#F58220]">GSTIN (GST Number)</p>
-                            <p class="text-xs sm:text-sm font-mono font-bold text-white mt-0.5 tracking-wider">09AAHCD1032D1Z6</p>
-                        </div>
-                        <div>
-                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#00A651]">Registered Office</p>
-                            <p class="text-xs sm:text-sm font-medium text-slate-200 mt-0.5 leading-snug">B-36, Sector-'O', Aliganj, Lucknow, 226024</p>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>

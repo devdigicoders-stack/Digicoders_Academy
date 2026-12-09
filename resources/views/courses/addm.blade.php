@@ -85,11 +85,11 @@
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
 
-                            <button onclick="openModal('brochureModal')"
+                            <a href="{{ route('contact') }}"
                                 class="bg-white hover:bg-slate-50 text-[#111111] border border-slate-300/90 px-6 py-3.5 rounded-[6px] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-sm">
-                                <i data-lucide="download" class="w-4 h-4 text-[#555555]"></i>
-                                <span>Download Syllabus</span>
-                            </button>
+                                <i data-lucide="headset" class="w-4 h-4 text-[#F58220]"></i>
+                                <span>Talk to Expert</span>
+                            </a>
                         </div>
 
                     </div>
@@ -594,6 +594,16 @@
         </section>
 
 
+
+        <!-- COURSE USES SECTION -->
+        @include('courses.partials.course-uses', [
+            'courseName' => 'ADDM Digital Marketing',
+            'usesSubtitle' => 'Discover how SEO, Meta/Google Ads, and AI marketing skills power agency jobs, freelancing, and business growth.',
+            'govtUse' => 'Useful for public sector social media management, digital outreach, and government communication wing opportunities.',
+            'freelanceUse' => 'Manage SEO, Meta Ads, Google Ads, and lead generation campaigns for businesses worldwide or grow your own brand.',
+            'corporateUse' => 'Work as SEO Specialist, Performance Marketer, Social Media Manager, or Digital Strategist in top agencies and companies.',
+            'certificateUse' => 'Earn a valid ISO 9001:2015 Digital Marketing Specialist diploma demonstrating hands-on live campaign mastery.',
+        ])
 
         <!-- 8️⃣ ADMISSION CTA BANNER (Enlarged Text & Image, 6px Rounded Buttons, Compact Height) -->
         <section id="admission-cta" class="py-10 sm:py-12 bg-white border-t border-slate-200/60 overflow-hidden">

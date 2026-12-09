@@ -230,12 +230,6 @@
                         </td>
                     </tr>
                     <tr>
-                        <td class="label-cell">WhatsApp Mobile</td>
-                        <td class="value-cell">
-                            <a href="https://wa.me/91{{ $whatsapp_number }}" target="_blank" class="action-link" style="color: #25D366; background-color: #e8fcd9; border-color: rgba(37, 211, 102, 0.3);">💬 {{ $whatsapp_number }}</a>
-                        </td>
-                    </tr>
-                    <tr>
                         <td class="label-cell">Guardian Mobile</td>
                         <td class="value-cell">📞 {{ $guardian_mobile }}</td>
                     </tr>
@@ -256,14 +250,6 @@
                     <tr>
                         <td class="label-cell">Qualification</td>
                         <td class="value-cell">{{ $qualification }}</td>
-                    </tr>
-                    <tr>
-                        <td class="label-cell">School / College Name</td>
-                        <td class="value-cell">{{ $school_college_name }}</td>
-                    </tr>
-                    <tr>
-                        <td class="label-cell">Aadhaar Card No.</td>
-                        <td class="value-cell">{{ $aadhaar_number }}</td>
                     </tr>
                     <tr>
                         <td class="label-cell">Full Address</td>

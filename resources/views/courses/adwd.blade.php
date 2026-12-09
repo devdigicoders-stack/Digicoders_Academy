@@ -85,11 +85,11 @@
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
 
-                            <button onclick="openModal('brochureModal')"
+                            <a href="{{ route('contact') }}"
                                 class="bg-white hover:bg-slate-50 text-[#111111] border border-slate-300/90 px-6 py-3.5 rounded-[6px] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-sm">
-                                <i data-lucide="download" class="w-4 h-4 text-[#555555]"></i>
-                                <span>Download Syllabus</span>
-                            </button>
+                                <i data-lucide="headset" class="w-4 h-4 text-[#F58220]"></i>
+                                <span>Talk to Expert</span>
+                            </a>
                         </div>
 
                     </div>
@@ -604,6 +604,16 @@
         </section>
 
 
+
+        <!-- COURSE USES SECTION -->
+        @include('courses.partials.course-uses', [
+            'courseName' => 'ADWD Full Stack',
+            'usesSubtitle' => 'See how full-stack web engineering skills translate into high-paying IT jobs, freelance income, and certification.',
+            'govtUse' => 'Qualifies for IT Officer, Software Developer, and technical web developer openings in government/PSU digital missions.',
+            'freelanceUse' => 'Build custom web apps, SaaS dashboards, APIs, and business portals for Indian and international freelance clients.',
+            'corporateUse' => 'Step into Full Stack Developer, React Developer, Laravel Engineer, and Frontend Architect roles with strong live project skills.',
+            'certificateUse' => 'Get a verified 1-Year ISO 9001:2015 Full Stack Web Development diploma backed by live production project experience.',
+        ])
 
         <!-- 8️⃣ ADMISSION CTA BANNER (Enlarged Text & Image, 6px Rounded Buttons, Compact Height) -->
         <section id="admission-cta" class="py-10 sm:py-12 bg-white border-t border-slate-200/60 overflow-hidden">

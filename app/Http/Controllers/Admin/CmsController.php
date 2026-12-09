@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class CmsController extends Controller
 {
@@ -42,6 +43,8 @@ class CmsController extends Controller
                 Setting::setKey($field, $request->input($field));
             }
         }
+
+        Cache::forget('site_settings');
 
         return redirect()->back()->with('success', 'Home Page CMS content updated successfully!');
     }

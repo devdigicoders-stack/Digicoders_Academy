@@ -235,7 +235,7 @@ class FaqSeeder extends Seeder
             ],
             [
                 'question'   => 'Are live client projects included in course training?',
-                'answer'     => 'Yes! All students work on live industry projects in software development, web development, graphic design, and digital marketing ad campaigns.',
+                'answer'     => 'Yes! All students work on live industry projects in web designing, web development, Excel MIS, office automation, and digital marketing campaigns.',
                 'category'   => 'Courses & Syllabus',
                 'page_slug'  => 'courses',
                 'sort_order' => 2,

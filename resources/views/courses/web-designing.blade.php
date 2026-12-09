@@ -85,11 +85,11 @@
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
 
-                            <button onclick="openModal('brochureModal')"
+                            <a href="{{ route('contact') }}"
                                 class="bg-white hover:bg-slate-50 text-[#111111] border border-slate-300/90 px-6 py-3.5 rounded-[6px] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-sm">
-                                <i data-lucide="download" class="w-4 h-4 text-[#555555]"></i>
-                                <span>Download Syllabus</span>
-                            </button>
+                                <i data-lucide="headset" class="w-4 h-4 text-[#F58220]"></i>
+                                <span>Talk to Expert</span>
+                            </a>
                         </div>
 
                     </div>
@@ -104,15 +104,6 @@
                             <!-- Left Edge Soft White Fade Overlay -->
                             <div class="absolute inset-y-0 left-0 w-20 sm:w-28 bg-gradient-to-r from-white via-white/50 to-transparent pointer-events-none"></div>
                         </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-                            class="bg-white hover:bg-slate-50 text-[#111111] border border-slate-300/90 px-6 py-3.5 rounded-[6px] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-sm">
-                            <i data-lucide="download" class="w-4 h-4 text-[#555555]"></i>
-                            <span>Download Syllabus</span>
-                        </button>
                     </div>
 
                 </div>
@@ -620,6 +611,16 @@
         </section>
 
 
+
+        <!-- COURSE USES SECTION -->
+        @include('courses.partials.course-uses', [
+            'courseName' => 'Web Designing',
+            'usesSubtitle' => 'See how UI/UX & Frontend Web Designing skills unlock jobs, freelance projects, and recognized credentials.',
+            'govtUse' => 'Valuable for government e-Governance portal maintenance, NIC/PSU web teams, and digital IT project positions.',
+            'freelanceUse' => 'Design responsive business websites, landing pages, and UI mockups for startups and international clients on Fiverr & Upwork.',
+            'corporateUse' => 'Join IT firms, digital agencies, and product companies as a Frontend Developer, UI Designer, or Web Designer.',
+            'certificateUse' => 'Get a valid ISO 9001:2015 certified DigiCoders Academy diploma with a live portfolio of responsive web projects.',
+        ])
 
         <!-- 8️⃣ ADMISSION CTA BANNER (Enlarged Text & Image, 6px Rounded Buttons, Compact Height) -->
         <section id="admission-cta" class="py-10 sm:py-12 bg-white border-t border-slate-200/60 overflow-hidden">

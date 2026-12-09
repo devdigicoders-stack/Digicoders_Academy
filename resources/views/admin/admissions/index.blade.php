@@ -239,15 +239,10 @@
                                 </td>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 10px;">
-                                        @if($admission->student_photo && file_exists(public_path($admission->student_photo)))
-                                            <img src="{{ asset($admission->student_photo) }}" alt="Photo"
-                                                style="width: 40px; h-40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--dc-green); shrink: 0;">
-                                        @else
-                                            <div
-                                                style="width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; color: #475569; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; shrink: 0;">
-                                                {{ strtoupper(substr($admission->name, 0, 1)) }}
-                                            </div>
-                                        @endif
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; color: #475569; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; shrink: 0;">
+                                            {{ strtoupper(substr($admission->name, 0, 1)) }}
+                                        </div>
                                         <div>
                                             <strong
                                                 style="display: block; font-size: 13px; color: #0f172a;">{{ $admission->name }}</strong>
@@ -255,9 +250,6 @@
                                                 {{ $admission->gender ?? 'N/A' }} | DOB:
                                                 {{ $admission->dob ? \Carbon\Carbon::parse($admission->dob)->format('d M Y') : 'N/A' }}
                                             </span>
-                                            <div style="font-size: 11px; font-weight: 700; color: #0284c7; margin-top: 1px;">
-                                                💳 Aadhaar: {{ $admission->aadhaar_number ?? 'N/A' }}
-                                            </div>
                                         </div>
                                     </div>
                                 </td>
@@ -269,16 +261,6 @@
                                             <i class="fa-solid fa-phone" style="font-size: 11px;"></i> {{ $admission->phone }}
                                         </a>
                                     </div>
-                                    @if($admission->whatsapp_number)
-                                        <div>
-                                            <a href="https://wa.me/91{{ $admission->whatsapp_number }}" target="_blank"
-                                                style="color: #16a34a; font-size: 11px; text-decoration: none;"
-                                                title="Open WhatsApp Chat">
-                                                <i class="fa-brands fa-whatsapp" style="font-size: 11px;"></i>
-                                                {{ $admission->whatsapp_number }}
-                                            </a>
-                                        </div>
-                                    @endif
                                     <span
                                         style="font-size: 11px; color: #64748b; display: block; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                         {{ $admission->email ?: 'No Email' }}
@@ -286,9 +268,7 @@
                                 </td>
                                 <td>
                                     <strong
-                                        style="display: block; font-size: 12px; color: #1e293b;">{{ $admission->school_college_name ?? 'N/A' }}</strong>
-                                    <span style="font-size: 11px; color: #64748b;">Qual:
-                                        {{ $admission->qualification ?? 'N/A' }}</span>
+                                        style="display: block; font-size: 12px; color: #1e293b;">{{ $admission->qualification ?? 'N/A' }}</strong>
                                 </td>
                                 <td>
                                     <strong
@@ -433,11 +413,8 @@
                         style="color: #0f172a; display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase;">📱
                         Personal & Contact</strong>
                     <p><strong>Mobile:</strong> <span id="v_phone"></span></p>
-                    <p><strong>WhatsApp:</strong> <span id="v_whatsapp"></span></p>
                     <p><strong>Email:</strong> <span id="v_email"></span></p>
                     <p><strong>Gender / DOB:</strong> <span id="v_dob_gender"></span></p>
-                    <p><strong>Aadhaar Number:</strong> <span id="v_aadhaar"
-                            style="font-weight: 800; color: #0284c7;"></span></p>
                 </div>
 
                 <div style="background: #f8fafc; padding: 12px; border-radius: 6px;">
@@ -447,7 +424,6 @@
                     <p><strong>Selected Course:</strong> <span id="v_course"
                             style="font-weight: 800; color: #00A651;"></span></p>
                     <p><strong>Qualification:</strong> <span id="v_qualification"></span></p>
-                    <p><strong>School / College:</strong> <span id="v_college"></span></p>
                 </div>
 
                 <div style="background: #f8fafc; padding: 12px; border-radius: 6px;">
@@ -505,12 +481,6 @@
                     </div>
 
                     <div>
-                        <label style="font-size: 12px; font-weight: 700; color: #334155;">WhatsApp Number *</label>
-                        <input type="tel" name="whatsapp_number" required pattern="[6-9][0-9]{9}" maxlength="10"
-                            placeholder="10-digit whatsapp" class="dc-form-control">
-                    </div>
-
-                    <div>
                         <label style="font-size: 12px; font-weight: 700; color: #334155;">Email Address</label>
                         <input type="email" name="email" placeholder="student@example.com" class="dc-form-control">
                     </div>
@@ -527,13 +497,6 @@
                             <option value="Female">Female</option>
                             <option value="Other">Other</option>
                         </select>
-                    </div>
-
-                    <div>
-                        <label style="font-size: 12px; font-weight: 700; color: #334155;">Aadhaar Card Number * (12
-                            Digits)</label>
-                        <input type="text" name="aadhaar_number" required pattern="\d{12}" maxlength="12"
-                            placeholder="12 digit Aadhaar" class="dc-form-control">
                     </div>
 
                     <div>
@@ -555,12 +518,6 @@
                             <option value="Graduation">Graduation</option>
                             <option value="Post Graduation">Post Graduation</option>
                         </select>
-                    </div>
-
-                    <div>
-                        <label style="font-size: 12px; font-weight: 700; color: #334155;">School / College Name *</label>
-                        <input type="text" name="school_college_name" required placeholder="College or School name"
-                            class="dc-form-control">
                     </div>
 
                     <div>
@@ -586,11 +543,6 @@
                         <label style="font-size: 12px; font-weight: 700; color: #334155;">Guardian Mobile *</label>
                         <input type="tel" name="guardian_mobile" required pattern="[6-9][0-9]{9}" maxlength="10"
                             placeholder="Guardian 10-digit mobile" class="dc-form-control">
-                    </div>
-
-                    <div>
-                        <label style="font-size: 12px; font-weight: 700; color: #334155;">Student Photo (Optional)</label>
-                        <input type="file" name="student_photo" accept="image/*" class="dc-form-control">
                     </div>
 
                     <div style="grid-column: span 2;">
@@ -643,12 +595,6 @@
                     </div>
 
                     <div>
-                        <label style="font-size: 12px; font-weight: 700; color: #334155;">WhatsApp Number *</label>
-                        <input type="tel" id="e_whatsapp" name="whatsapp_number" required pattern="[6-9][0-9]{9}"
-                            maxlength="10" class="dc-form-control">
-                    </div>
-
-                    <div>
                         <label style="font-size: 12px; font-weight: 700; color: #334155;">Email Address</label>
                         <input type="email" id="e_email" name="email" class="dc-form-control">
                     </div>
@@ -665,13 +611,6 @@
                             <option value="Female">Female</option>
                             <option value="Other">Other</option>
                         </select>
-                    </div>
-
-                    <div>
-                        <label style="font-size: 12px; font-weight: 700; color: #334155;">Aadhaar Card Number * (12
-                            Digits)</label>
-                        <input type="text" id="e_aadhaar" name="aadhaar_number" required pattern="\d{12}" maxlength="12"
-                            class="dc-form-control">
                     </div>
 
                     <div>
@@ -693,11 +632,6 @@
                             <option value="Graduation">Graduation</option>
                             <option value="Post Graduation">Post Graduation</option>
                         </select>
-                    </div>
-
-                    <div>
-                        <label style="font-size: 12px; font-weight: 700; color: #334155;">School / College Name *</label>
-                        <input type="text" id="e_college" name="school_college_name" required class="dc-form-control">
                     </div>
 
                     <div>
@@ -733,12 +667,6 @@
                             <option value="enrolled">✅ Enrolled</option>
                             <option value="rejected">🔴 Rejected</option>
                         </select>
-                    </div>
-
-                    <div style="grid-column: span 2;">
-                        <label style="font-size: 12px; font-weight: 700; color: #334155;">Change Student Photo
-                            (Optional)</label>
-                        <input type="file" name="student_photo" accept="image/*" class="dc-form-control">
                     </div>
 
                     <div style="grid-column: span 2;">
@@ -779,13 +707,10 @@
             function viewAdmission(admission) {
                 document.getElementById('v_name').textContent = admission.name || 'N/A';
                 document.getElementById('v_phone').textContent = admission.phone || 'N/A';
-                document.getElementById('v_whatsapp').textContent = admission.whatsapp_number || 'N/A';
                 document.getElementById('v_email').textContent = admission.email || 'N/A';
                 document.getElementById('v_dob_gender').textContent = (admission.gender || '') + ' (' + (admission.dob || 'N/A') + ')';
-                document.getElementById('v_aadhaar').textContent = admission.aadhaar_number || 'N/A';
                 document.getElementById('v_course').textContent = admission.course_name || 'N/A';
                 document.getElementById('v_qualification').textContent = admission.qualification || 'N/A';
-                document.getElementById('v_college').textContent = admission.school_college_name || 'N/A';
                 document.getElementById('v_father').textContent = admission.father_name || 'N/A';
                 document.getElementById('v_guardian_mobile').textContent = admission.guardian_mobile || 'N/A';
                 document.getElementById('v_address').textContent = admission.address || 'N/A';
@@ -794,12 +719,8 @@
                 document.getElementById('v_created_at').textContent = admission.created_at ? new Date(admission.created_at).toLocaleString() : 'N/A';
 
                 const photoContainer = document.getElementById('v_photo_container');
-                if (admission.student_photo) {
-                    photoContainer.innerHTML = `<img src="/${admission.student_photo}" style="width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid #00A651;">`;
-                } else {
-                    const initial = (admission.name || 'S').charAt(0).toUpperCase();
-                    photoContainer.innerHTML = `<div style="width: 60px; height: 60px; border-radius: 50%; background: #00A651; color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800;">${initial}</div>`;
-                }
+                const initial = (admission.name || 'S').charAt(0).toUpperCase();
+                photoContainer.innerHTML = `<div style="width: 60px; height: 60px; border-radius: 50%; background: #00A651; color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800;">${initial}</div>`;
 
                 openModal('viewModal');
             }
@@ -809,14 +730,11 @@
                 document.getElementById('editForm').action = `/admin/admissions/${admission.id}`;
                 document.getElementById('e_name').value = admission.name || '';
                 document.getElementById('e_phone').value = admission.phone || '';
-                document.getElementById('e_whatsapp').value = admission.whatsapp_number || '';
                 document.getElementById('e_email').value = admission.email || '';
                 document.getElementById('e_dob').value = admission.dob || '';
                 document.getElementById('e_gender').value = admission.gender || 'Male';
-                document.getElementById('e_aadhaar').value = admission.aadhaar_number || '';
                 document.getElementById('e_mode').value = admission.mode || 'Online';
                 document.getElementById('e_qualification').value = admission.qualification || '10th Pass';
-                document.getElementById('e_college').value = admission.school_college_name || '';
                 document.getElementById('e_course').value = admission.course_name || '';
                 document.getElementById('e_father').value = admission.father_name || '';
                 document.getElementById('e_guardian_mobile').value = admission.guardian_mobile || '';

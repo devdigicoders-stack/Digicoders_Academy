@@ -1,57 +1,143 @@
 <!-- 1. FULL WIDTH SLIM INFORMATION TOPBAR (100% Edge-to-Edge Width, Mobile Responsive Ticker) -->
+@php
+    $topbarSettings = $settings ?? [];
+    $topbarAnnouncement = array_key_exists('topbar_announcement', $topbarSettings)
+        ? $topbarSettings['topbar_announcement']
+        : 'Admission for 2027';
+    $topbarAnnouncementLink = !empty($topbarSettings['topbar_announcement_link'])
+        ? $topbarSettings['topbar_announcement_link']
+        : route('admissions');
+
+    $showLucknow = ($topbarSettings['topbar_show_lucknow'] ?? '1') == '1';
+    $showKanpur = ($topbarSettings['topbar_show_kanpur'] ?? '1') == '1';
+    $showGorakhpur = ($topbarSettings['topbar_show_gorakhpur'] ?? '1') == '1';
+    $showOnline = ($topbarSettings['topbar_show_online'] ?? '1') == '1';
+
+    $lucknowLabel = !empty($topbarSettings['topbar_lucknow_label']) ? $topbarSettings['topbar_lucknow_label'] : 'Lucknow';
+    $kanpurLabel = !empty($topbarSettings['topbar_kanpur_label']) ? $topbarSettings['topbar_kanpur_label'] : 'Kanpur';
+    $gorakhpurLabel = !empty($topbarSettings['topbar_gorakhpur_label']) ? $topbarSettings['topbar_gorakhpur_label'] : 'Gorakhpur';
+    $onlineLabel = !empty($topbarSettings['topbar_online_label']) ? $topbarSettings['topbar_online_label'] : 'Online';
+
+    $customOnlineLink = $topbarSettings['topbar_online_link'] ?? null;
+    $onlineLink = !empty($customOnlineLink) ? $customOnlineLink : route('admissions');
+    $onlineIsExternal = !empty($customOnlineLink) && str_starts_with($customOnlineLink, 'http');
+
+    $lucknowMapLink = !empty($topbarSettings['office_lucknow_map_link'])
+        ? $topbarSettings['office_lucknow_map_link']
+        : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+B-36+Sector+O+Aliganj+Lucknow+226021';
+    $kanpurMapLink = !empty($topbarSettings['office_kanpur_map_link'])
+        ? $topbarSettings['office_kanpur_map_link']
+        : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+340+S-Block+Yashoda+Nagar+Kanpur+208011';
+    $gorakhpurMapLink = !empty($topbarSettings['office_gorakhpur_map_link'])
+        ? $topbarSettings['office_gorakhpur_map_link']
+        : 'https://www.google.com/maps/search/?api=1&query=DigiCoders+Technologies+Buddha+Institute+of+Technology+GIDA+Gorakhpur+273209';
+@endphp
 <div id="topbar"
     class="w-full bg-white/60 backdrop-blur-md border-b border-black/5 h-[40px] sm:h-[42px] fixed top-0 inset-x-0 z-50 flex items-center overflow-hidden transition-all duration-300 ease-in-out">
     <div
-        class="w-full max-w-[1536px] mx-auto px-3 sm:px-8 lg:px-12 flex items-center justify-between text-[11px] sm:text-xs text-[#64748B] whitespace-nowrap">
+        class="w-full max-w-[1536px] mx-auto px-3 sm:px-8 lg:px-12 flex items-center justify-between gap-4 text-[11px] sm:text-xs text-[#64748B] whitespace-nowrap">
 
         <!-- Left Info (Compact & Responsive for Mobile) -->
         <div class="flex items-center gap-2 sm:gap-3 overflow-hidden text-ellipsis">
-            <span class="font-bold text-[#F58220] flex items-center gap-1.5 shrink-0">
-                <i data-lucide="megaphone" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                <span>Admissions Open 2026</span>
-            </span>
-            <span class="text-black/20 shrink-0">|</span>
-            <span class="shrink-0 text-[#18181B] font-medium hidden xs:inline">New Batch Soon</span>
-            <span class="text-black/20 shrink-0 hidden xs:inline">|</span>
-            <span class="text-[#00A651] font-bold shrink-0">Limited Seats Available</span>
+            @if(!empty($topbarAnnouncement))
+                <a href="{{ $topbarAnnouncementLink }}"
+                    class="font-bold text-[#F58220] hover:text-[#e07318] flex items-center gap-1.5 shrink-0 transition-colors">
+                    <i data-lucide="megaphone" class="w-3.5 h-3.5 text-[#F58220]"></i>
+                    <span>{{ $topbarAnnouncement }}</span>
+                </a>
+            @endif
         </div>
 
-        <!-- Right Contacts (Desktop Only) -->
-        <div class="hidden md:flex items-center gap-5 shrink-0">
-            @if(!empty($settings['site_phone']))
-                <a href="tel:{{ str_replace(' ', '', $settings['site_phone']) }}" class="flex items-center gap-1.5 hover:text-[#F58220] transition-colors">
+        <!-- Right Contacts & Campuses (Desktop Only) -->
+        <div class="hidden md:flex items-center gap-3 lg:gap-4 shrink-0">
+            @if(!empty($topbarSettings['site_phone']))
+                <a href="tel:{{ str_replace(' ', '', $topbarSettings['site_phone']) }}" class="flex items-center gap-1.5 hover:text-[#F58220] transition-colors">
                     <i data-lucide="phone" class="w-3.5 h-3.5 text-[#00A651]"></i>
-                    <span class="font-semibold">{{ $settings['site_phone'] }}</span>
+                    <span class="font-semibold">{{ $topbarSettings['site_phone'] }}</span>
                 </a>
             @endif
+            <a href="tel:+919198483820" class="flex items-center gap-1.5 hover:text-[#F58220] transition-colors">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-[#00A651]"></i>
+                <span class="font-semibold">+91 91984 83820</span>
+            </a>
 
-            @if(!empty($settings['site_email']))
-                <a href="mailto:{{ $settings['site_email'] }}"
-                    class="flex items-center gap-1.5 hover:text-[#F58220] transition-colors">
+            @if(!empty($topbarSettings['site_email']))
+                <a href="mailto:{{ $topbarSettings['site_email'] }}"
+                    class="hidden lg:flex items-center gap-1.5 hover:text-[#F58220] transition-colors">
                     <i data-lucide="mail" class="w-3.5 h-3.5 text-[#F58220]"></i>
-                    <span>{{ $settings['site_email'] }}</span>
+                    <span>{{ $topbarSettings['site_email'] }}</span>
                 </a>
             @endif
 
-            @if(!empty($settings['office_lucknow_map_link']))
-                <a href="{{ $settings['office_lucknow_map_link'] }}" target="_blank" title="View Lucknow Campus Google Map" class="flex items-center gap-1 hover:text-[#00A651] transition-colors">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00A651]"></i>
-                    <span>{{ $settings['office_lucknow_title'] ?? 'Lucknow' }}</span>
-                </a>
-            @elseif(!empty($settings['site_map_iframe']))
-                <a href="{{ $settings['site_map_iframe'] }}" target="_blank" title="View Campus Google Map" class="flex items-center gap-1 hover:text-[#00A651] transition-colors">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00A651]"></i>
-                    <span>Lucknow</span>
-                </a>
-            @else
-                <span class="flex items-center gap-1">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00A651]"></i>
-                    <span>Lucknow</span>
-                </span>
+            @if($showLucknow || $showKanpur || $showGorakhpur || $showOnline)
+                <div class="flex items-center gap-2 lg:gap-2.5">
+                    @if($showLucknow)
+                        @if(!empty($lucknowMapLink))
+                            <a href="{{ $lucknowMapLink }}" target="_blank" rel="noopener noreferrer" title="View {{ $lucknowLabel }} Campus Google Map"
+                                class="flex items-center gap-1 hover:text-[#00A651] transition-colors font-medium">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00A651]"></i>
+                                <span>{{ $lucknowLabel }}</span>
+                            </a>
+                        @else
+                            <span class="flex items-center gap-1 font-medium">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#00A651]"></i>
+                                <span>{{ $lucknowLabel }}</span>
+                            </span>
+                        @endif
+                    @endif
+
+                    @if($showKanpur)
+                        @if($showLucknow)
+                            <span class="text-black/20">|</span>
+                        @endif
+                        @if(!empty($kanpurMapLink))
+                            <a href="{{ $kanpurMapLink }}" target="_blank" rel="noopener noreferrer" title="View {{ $kanpurLabel }} Campus Google Map"
+                                class="flex items-center gap-1 hover:text-[#0EA5E9] transition-colors font-medium">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#0EA5E9]"></i>
+                                <span>{{ $kanpurLabel }}</span>
+                            </a>
+                        @else
+                            <span class="flex items-center gap-1 font-medium">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#0EA5E9]"></i>
+                                <span>{{ $kanpurLabel }}</span>
+                            </span>
+                        @endif
+                    @endif
+
+                    @if($showGorakhpur)
+                        @if($showLucknow || $showKanpur)
+                            <span class="text-black/20">|</span>
+                        @endif
+                        @if(!empty($gorakhpurMapLink))
+                            <a href="{{ $gorakhpurMapLink }}" target="_blank" rel="noopener noreferrer" title="View {{ $gorakhpurLabel }} Campus Google Map"
+                                class="flex items-center gap-1 hover:text-[#F58220] transition-colors font-medium">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#F58220]"></i>
+                                <span>{{ $gorakhpurLabel }}</span>
+                            </a>
+                        @else
+                            <span class="flex items-center gap-1 font-medium">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#F58220]"></i>
+                                <span>{{ $gorakhpurLabel }}</span>
+                            </span>
+                        @endif
+                    @endif
+
+                    @if($showOnline)
+                        @if($showLucknow || $showKanpur || $showGorakhpur)
+                            <span class="text-black/20">|</span>
+                        @endif
+                        <a href="{{ $onlineLink }}" @if($onlineIsExternal) target="_blank" rel="noopener noreferrer" @endif
+                            title="Online Live Classes & Admission"
+                            class="flex items-center gap-1 hover:text-[#00A651] transition-colors font-semibold text-[#18181B]">
+                            <i data-lucide="globe" class="w-3.5 h-3.5 text-[#00A651]"></i>
+                            <span>{{ $onlineLabel }}</span>
+                        </a>
+                    @endif
+                </div>
             @endif
 
-            @if(!empty($settings['site_whatsapp']))
-                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $settings['site_whatsapp']) }}" target="_blank"
+            @if(!empty($topbarSettings['site_whatsapp']))
+                <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $topbarSettings['site_whatsapp']) }}" target="_blank"
                     class="flex items-center gap-1 text-[#00A651] font-bold hover:underline">
                     <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                     <span>WhatsApp</span>
@@ -102,14 +188,25 @@
                     <div
                         class="glass-mega-menu p-6 rounded-[24px] grid grid-cols-12 gap-5 bg-white/95 backdrop-blur-2xl shadow-2xl border border-black/10">
 
-                        <!-- Column 1: 6 Month Diploma -->
+                        <!-- Column 1: 3 & 6 Month Programs -->
                         <div class="col-span-4 space-y-3">
                             <div class="flex items-center gap-2 pb-2 border-b border-black/5">
                                 <span class="w-2 h-2 rounded-full bg-[#F58220]"></span>
-                                <a href="{{ route('courses.index') }}" class="text-xs font-black uppercase tracking-wider text-[#18181B] font-heading hover:text-[#F58220] transition-colors">6
-                                    Month Diploma</a>
+                                <a href="{{ route('courses.index') }}" class="text-xs font-black uppercase tracking-wider text-[#18181B] font-heading hover:text-[#F58220] transition-colors">3 &amp; 6
+                                    Month Programs</a>
                             </div>
                             <ul class="space-y-2 text-xs">
+                                <li>
+                                    <a href="{{ route('courses.ccc') }}"
+                                        class="p-2 rounded-xl hover:bg-orange-50 flex items-center justify-between text-[#18181B] hover:text-[#F58220] group/item transition-colors">
+                                        <div>
+                                            <p class="font-bold">CCC (3 Months)</p>
+                                            <p class="text-[10px] text-[#64748B]">Course on Computer Concepts</p>
+                                        </div>
+                                        <i data-lucide="arrow-right"
+                                            class="w-3.5 h-3.5 opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
+                                    </a>
+                                </li>
                                 <li>
                                     <a href="{{ route('courses.dca') }}"
                                         class="p-2 rounded-xl hover:bg-orange-50 flex items-center justify-between text-[#18181B] hover:text-[#F58220] group/item transition-colors">
@@ -197,18 +294,18 @@
                                 <span
                                     class="px-2.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-[#F58220]/10 text-[#F58220] inline-flex items-center gap-1">
                                     <i data-lucide="graduation-cap" class="w-3 h-3 text-[#F58220]"></i>
-                                    <span>Admissions Open 2026</span>
+                                    <span>{{ array_key_exists('topbar_announcement', $topbarSettings) ? ($topbarSettings['topbar_announcement'] ?: 'Admission for 2027') : 'Admission for 2027' }}</span>
                                 </span>
                                 <h4 class="text-sm font-black text-[#18181B] font-heading leading-tight">Build Real
-                                    Software Career</h4>
+                                    IT &amp; Digital Career</h4>
                                 <div class="flex items-center gap-4 text-xs font-bold text-[#18181B] pt-0.5">
                                     <div>
                                         <p class="text-xs font-black text-[#F58220]">5000+</p>
                                         <p class="text-[9px] text-[#64748B]">Students</p>
                                     </div>
                                     <div>
-                                        <p class="text-xs font-black text-[#00A651]">95%</p>
-                                        <p class="text-[9px] text-[#64748B]">Placement</p>
+                                        <p class="text-xs font-black text-[#00A651]">100%</p>
+                                        <p class="text-[9px] text-[#64748B]">Practical</p>
                                     </div>
                                 </div>
                             </div>
@@ -218,10 +315,10 @@
                                     class="w-full btn-orange py-2 rounded-xl text-xs font-bold text-center shadow-xs cursor-pointer block">
                                     Apply Now
                                 </a>
-                                <button onclick="openModal('brochureModal')"
-                                    class="w-full ref-pill py-2 rounded-xl text-xs font-bold text-center text-[#18181B] cursor-pointer">
-                                    Download Brochure
-                                </button>
+                                <a href="{{ route('contact') }}"
+                                    class="w-full ref-pill py-2 rounded-xl text-xs font-bold text-center text-[#18181B] hover:text-[#F58220] cursor-pointer block">
+                                    Talk to Expert
+                                </a>
                             </div>
                         </div>
 
@@ -309,7 +406,8 @@
                             class="block font-bold text-[#F58220] p-1.5 rounded-lg bg-orange-50/50">All Courses Catalog →</a>
 
                         <div class="pt-1">
-                            <p class="text-[10px] font-black uppercase text-[#F58220] tracking-wider mb-1">6-Month Diplomas</p>
+                            <p class="text-[10px] font-black uppercase text-[#F58220] tracking-wider mb-1">3 &amp; 6-Month Programs</p>
+                            <a href="{{ route('courses.ccc') }}" onclick="toggleMobileMenu()" class="block font-semibold text-[#18181B] py-1 hover:text-[#F58220]">CCC (Course on Computer Concepts - 3 Months)</a>
                             <a href="{{ route('courses.dca') }}" onclick="toggleMobileMenu()" class="block font-semibold text-[#18181B] py-1 hover:text-[#F58220]">DCA (Diploma in Computer Applications)</a>
                             <a href="{{ route('courses.excel-mis') }}" onclick="toggleMobileMenu()" class="block font-semibold text-[#18181B] py-1 hover:text-[#F58220]">Advanced Excel & MIS</a>
                             <a href="{{ route('courses.web-designing') }}" onclick="toggleMobileMenu()" class="block font-semibold text-[#18181B] py-1 hover:text-[#F58220]">Web Designing</a>
