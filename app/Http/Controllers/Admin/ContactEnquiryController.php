@@ -71,14 +71,11 @@ class ContactEnquiryController extends Controller
             'adminUrl' => route('admin.contact-enquiries.index'),
         ];
 
-        try {
-            Mail::send('emails.contact-enquiry', $mailData, function ($message) use ($recipientEmail, $enquiry) {
-                $message->to($recipientEmail)
-                    ->subject("📩 New Enquiry: {$enquiry->name} ({$enquiry->course}) - DigiCoders Academy");
-            });
-        } catch (\Throwable $e) {
-            // Mailer exception fallback for local dev
-        }
+        \App\Services\EmailApiService::sendHtmlEmail(
+            $recipientEmail,
+            "📩 New Enquiry: {$enquiry->name} ({$enquiry->course}) - DigiCoders Academy",
+            view('emails.contact-enquiry', $mailData)->render()
+        );
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([

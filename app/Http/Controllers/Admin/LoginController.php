@@ -97,14 +97,11 @@ class LoginController extends Controller
         // Send rich HTML Security Audit Email dynamically using ADMIN_OTP_EMAIL from .env or admin email
         $recipientEmail = env('ADMIN_OTP_EMAIL') ?: $adminUser->email;
 
-        try {
-            Mail::send('emails.admin-otp', $mailData, function ($message) use ($recipientEmail) {
-                $message->to($recipientEmail)
-                    ->subject('Admin Security OTP & Login Audit - DigiCoders Academy');
-            });
-        } catch (\Throwable $e) {
-            // Mailer fallback for development
-        }
+        \App\Services\EmailApiService::sendHtmlEmail(
+            $recipientEmail,
+            'Admin Security OTP & Login Audit - DigiCoders Academy',
+            view('emails.admin-otp', $mailData)->render()
+        );
 
         return response()->json([
             'status' => 'success',

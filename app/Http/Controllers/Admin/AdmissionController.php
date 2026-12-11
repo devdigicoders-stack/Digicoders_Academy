@@ -105,14 +105,11 @@ class AdmissionController extends Controller
             'adminUrl' => route('admin.admissions.index'),
         ];
 
-        try {
-            Mail::send('emails.admission-enquiry', $mailData, function ($message) use ($recipientEmail, $admission) {
-                $message->to($recipientEmail)
-                    ->subject("🎓 New Admission: {$admission->name} ({$admission->course_name}) - DigiCoders Academy");
-            });
-        } catch (\Throwable $e) {
-            // Silently handle mailer error in local dev
-        }
+        \App\Services\EmailApiService::sendHtmlEmail(
+            $recipientEmail,
+            "🎓 New Admission: {$admission->name} ({$admission->course_name}) - DigiCoders Academy",
+            view('emails.admission-enquiry', $mailData)->render()
+        );
 
         return redirect()->back()->with('success', 'Congratulations! Your admission form has been submitted successfully. Our admission team will contact you shortly.');
     }

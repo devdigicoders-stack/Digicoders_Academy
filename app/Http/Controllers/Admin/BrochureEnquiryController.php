@@ -72,14 +72,11 @@ class BrochureEnquiryController extends Controller
             'adminUrl' => route('admin.brochure-requests.index'),
         ];
 
-        try {
-            Mail::send('emails.brochure-enquiry', $mailData, function ($message) use ($recipientEmail, $enquiry) {
-                $message->to($recipientEmail)
-                    ->subject("📖 Brochure Request: {$enquiry->name} ({$enquiry->course}) - DigiCoders Academy");
-            });
-        } catch (\Throwable $e) {
-            // Silently handle mailer error in local dev
-        }
+        \App\Services\EmailApiService::sendHtmlEmail(
+            $recipientEmail,
+            "📖 Brochure Request: {$enquiry->name} ({$enquiry->course}) - DigiCoders Academy",
+            view('emails.brochure-enquiry', $mailData)->render()
+        );
 
         $pdfPath = asset('pdf/DigiCoders_2026_Placement_Brochure.pdf');
 
